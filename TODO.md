@@ -9,6 +9,7 @@ Legend:
 ❌ Mobile Improvements (Wiki & Blog pages, footer...)
 ❌ Go over the security of the whole admin thing to make sure it's alright
 ❌ Write the "About Us" page
+❌ Set up logging
 
 - Before release:
     - ❌ Set up a proper database
