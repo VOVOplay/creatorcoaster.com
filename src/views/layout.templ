@@ -22,13 +22,13 @@ templ Layout(title string) {
 			<a href="/wiki/" hx-preload="mouseover">Wiki</a>
 			<a href="/blog/" hx-preload="mouseover">Blog</a>
 			<a href="/about/" hx-preload="mouseover">About Us</a>
-			<a href="/admin/">_admin_</a>
+			// <a href="/admin/">_admin_</a>
 		</nav>
 		<main>
 			{ children... }
 		</main>
-		<footer>
-			<div id="footer-links">
+		<footer class="select-disable">
+			<div id="footer-image-links">
 				<div class="footer-link-icon">
 					<a href="https://discord.com/invite/creatorcoaster" target="_blank"><img src="/static/assets/discord-logo.svg"></a>
 				</div>
@@ -42,7 +42,12 @@ templ Layout(title string) {
 					<a href="https://github.com/vovoplay/creatorcoaster.com" target="_blank"><img src="/static/assets/github-logo.svg"></a>
 				</div>
 			</div>
-			<p class="small-footer-text">Made with ❤️ by <a href="https://vovoplay.dev/" target="_blank">vovoplay</a><br><a href="/about-this-website" class="darker-footer-link" hx-preload="mouseover">About this website</a> | <a href="/resources" class="darker-footer-link" hx-preload="mouseover">Resources</a> | <a href="/privacy" class="darker-footer-link" hx-preload="mouseover">Privacy Policy</a></p>
+			<div class="footer-line small-footer-text">
+				<a href="/about-this-website" class="darker-footer-link" hx-preload="mouseover">About this website</a> | <a href="/resources" class="darker-footer-link" hx-preload="mouseover">Resources</a> | <a href="/privacy" class="darker-footer-link" hx-preload="mouseover">Privacy Policy</a>
+			</div>
+			<div class="footer-line small-footer-text">
+				Made with ❤️ by <a href="https://vovoplay.dev/" target="_blank">vovoplay</a>
+			</div>
 		</footer>
 		</body>
 	</html>

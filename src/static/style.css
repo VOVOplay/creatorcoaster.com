@@ -1,11 +1,12 @@
 :root {
     --main-bg-color: #15171c;
-    --secondary-color: #0d0e12;
-    --tertiary-color: #0f1014;
+    --secondary-color: #08090b;
+    --tertiary-color: #24262e;
+    --decent-contrast-color: #6ceeff;
     --cc-brand-color: #30d2e7;
     --cc-lighter-blue: #6ceeff;
     --text-color: #d7d7d7;
-    --darker-text-color: #808080;
+    --darker-text-color: #949494;
     --yet-another-gray: #0f1014;
     --footer-text-and-icons-color: #787878;
 
@@ -18,6 +19,8 @@
     --button-border-color: #383838;
 
     --sidebar-hover-color: #1d1d2b;
+
+    --navbar-link-hover-color: #1d1d2b;
 }
 
 * {
@@ -90,6 +93,7 @@ img {
 a {
     color: var(--cc-brand-color);
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
 }
 a:hover {
     color: var(--cc-lighter-blue);
@@ -186,7 +190,7 @@ nav a {
 }
 
 nav a:not(:first-child):hover {
-    background-color: var(--button-hover-color);
+    background-color: var(--navbar-link-hover-color);
 }
 
 nav a img {
@@ -223,17 +227,16 @@ footer {
     flex-direction: column;
     
     text-align: center;
+
+    padding: 0.2rem;
 }
 
 .small-footer-text {
     color: var(--darker-text-color);
     font-size: 0.8rem;
-
-    margin-top: 0;
-    margin-bottom: 10px;
 }
 
-#footer-links {
+#footer-image-links {
     margin: 5px;
     margin-bottom: 0px;
 
@@ -271,6 +274,10 @@ footer {
 }
 .darker-footer-link:hover {
     color: #a6a6a6;
+}
+
+.footer-line {
+    margin: 0.15rem;
 }
 /* FOOTER */
 
@@ -467,7 +474,7 @@ footer {
     margin-top: 0.1rem;
     padding: 0.3rem 1rem;
     
-    border-left: 4px solid var(--tertiary-color); 
+    border-left: 4px solid var(--button-border-color); 
     color: var(--darker-text-color);
 
     font-size: 90%;
@@ -494,7 +501,7 @@ footer {
 
     border-radius: 4px;
 
-    font-size: 85%;
+    font-size: 90%;
     font-family: "Droid Sans Mono", monospace;
 }
 
@@ -554,17 +561,22 @@ footer {
 
 /* For channels, roles & users */
 .md-discord-mention {
-    background-color:#444880;
+    background-color:#303971;
     color: var(--text-color);
     text-indent: 0;
     white-space: pre-wrap;
 
-    padding: 0 .3em;
+    padding: .1em .3em;
     margin: -.2em 0;
 
     border-radius: 4px;
 
-    font-size: 85%;
+    font-size: 90%;
+}
+
+.md-discord-mention:hover {
+    background-color: #43509b;
+    color: white;
 }
 /* MARKDOWN TEXT STYLES */
 
@@ -593,11 +605,11 @@ footer {
     height: auto;
     width: 300px;
 
-    background-color: var(--yet-another-gray);
+    background-color: var(--card-bg-color);
 
     flex-shrink: 0;
 
-    border: 1px solid #414141;
+    border: 1px solid var(--card-border-color);
     border-radius: 10px;
 
     margin: 20px;
@@ -686,7 +698,7 @@ footer {
     font-family: "JetBrains Mono", monospace;
     font-weight: 800;
     margin-bottom: 0;
-    margin-top: 0;
+    margin-top: 0.5rem;
 
     text-align: center;
 }
@@ -722,9 +734,11 @@ footer {
 .blog-article-info {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin: 20px;
-    padding: 3px;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    margin-top: 10px;
+
+    padding: 0px;
 
     color: var(--darker-text-color);
 
@@ -732,15 +746,9 @@ footer {
     font-family: "JetBrains Mono", monospace;
 }
 
-.blog-article-info .used-area {
-    width: 60%;
-    display: flex;
-}
 
 .blog-article-info .author-section {
     display: flex;
-    margin-right: auto;
-    
 }
 
 .blog-article-info .author-section img {
@@ -867,14 +875,14 @@ footer {
     margin-right: 0.15rem;
 }
 
-.bottom-section .vertical-separator {
-    border: 0.01px solid var(--tertiary-color);
+/* .bottom-section .vertical-separator {
+    border: 0.01px solid var(--darker-text-color);
 
     margin-right: 4px;
     margin-left: 5px;
 
     height: 1rem;
-}
+} */
 
 .blog-card .bottom-section .read-time {
     font-size: 90%;
@@ -882,6 +890,8 @@ footer {
 
     display: flex;
     align-items: center;
+
+    margin-left: 10px;
 }
 
 .bottom-section .read-time img {
@@ -1084,6 +1094,10 @@ footer {
 
     .blog-card .right-section {
         text-align: left;
+    }
+
+    .blog-article-info {
+        flex-direction: column;
     }
 }
 

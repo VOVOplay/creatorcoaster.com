@@ -20,13 +20,11 @@ templ WikiArticleInfo(info myTypes.ArticleInfo) {
 
 templ BlogArticleInfo(info myTypes.ArticleInfo) {
     <div class="blog-article-info">
-        <div class="used-area">
-            <div class="author-section">
-                <img src={ info.AuthorPFPLink }>{ info.Author }
-            </div>
-            <div class="date-section">
-                { formatUnixTime(info.Date) }
-            </div>
+        <div class="author-section">
+            <img src={ info.AuthorPFPLink }>{ info.Author }
+        </div>
+        <div class="date-section">
+            { formatUnixTime(info.Date) }
         </div>
     </div>
 }
