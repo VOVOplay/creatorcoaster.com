@@ -19,11 +19,14 @@ func configurePolicy() bluemonday.Policy {
 		"h1", "h2", "h3", "h4", "h5", "h6",
 		"strong", "em", "b", "i", "u", "s", "del", "mark", "sub", "sup",
 		"ul", "ol", "li", "blockquote", "code", "pre",
-		"a", "img",
+		"a", "img", "input",
 	)
 
 	policy.AllowStandardURLs()
 	policy.AllowAttrs("href", "title", "target").OnElements("a")
+	policy.AllowAttrs("src", "alt", "title").OnElements("img")
+	policy.AllowAttrs("type", "src", "class").OnElements("input")
+	policy.AllowAttrs("class").OnElements("div", "pre")
 
 	policy.AllowStyling()
 
