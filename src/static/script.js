@@ -51,3 +51,31 @@ document.addEventListener('click', (e) => {
         }
     }
 });
+
+function setWikiSidebarOpen(open) {
+    const sidebar = document.getElementById('wiki-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const toggleBtn = document.querySelector('.mobile-sidebar-toggle');
+
+    if (sidebar) sidebar.classList.toggle('open', open);
+    if (backdrop) backdrop.classList.toggle('active', open);
+    if (toggleBtn) toggleBtn.classList.toggle('open', open);
+}
+
+function toggleWikiSidebar() {
+    const sidebar = document.getElementById('wiki-sidebar');
+    if (!sidebar) return;
+    setWikiSidebarOpen(!sidebar.classList.contains('open'));
+}
+
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.mobile-sidebar-toggle')) {
+        e.preventDefault();
+        toggleWikiSidebar();
+        return;
+    }
+
+    if (e.target.id === 'sidebar-backdrop') {
+        setWikiSidebarOpen(false);
+    }
+});

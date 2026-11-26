@@ -43,14 +43,18 @@ templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, cu
 }
 
 templ Sidebar(article myTypes.Article, categoryItems []myTypes.CategoryItem, debug bool) {
-	<div class="sidebar">
+	<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+	<button type="button" class="mobile-sidebar-toggle">
+		<img src="/static/assets/arrow-right.svg" class="sidebar-arrow" alt="Toggle Sidebar"/>
+	</button>
+	<div class="sidebar" id="wiki-sidebar">
 		<div class="sidebar-category">
 			<div class="sidebar-category-list-first">
 				@renderCurrentCategoryLevel(categoryItems, article, debug)
 			</div>
 		</div>
 	</div>
-	// Warning: JavaScript ahead, AND it's AI. You might get sick from it, beware.
+
 	<script>
 		(function() {
 			try {
