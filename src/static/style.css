@@ -115,6 +115,20 @@ button:focus-visible {
 
 button {
     -webkit-tap-highlight-color: transparent;
+
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--card-border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+
+    height: fit-content;
+    width: fit-content;
+
+    padding: 10px;
+}
+button:hover {
+    background-color: var(--button-hover-color);
+    cursor: pointer;
 }
 
 main {

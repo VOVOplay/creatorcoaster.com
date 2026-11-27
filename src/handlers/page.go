@@ -17,17 +17,16 @@ func NewPageHandler() *PageHandler {
 }
 
 func (h *PageHandler) HandleHome(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		component := views.NotFound()
-		component.Render(r.Context(), w)
-		return
-	}
-
 	// for caching
 	w.Header().Set("Cache-Control", "public, max-age=60")
 
 	component := views.Home()
 	component.Render(r.Context(), w)
+}
+
+func (handler *PageHandler) HandleNotFound(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotFound)
+	views.NotFound().Render(r.Context(), w)
 }
 
 func (h *PageHandler) HandleAbout(w http.ResponseWriter, r *http.Request) {

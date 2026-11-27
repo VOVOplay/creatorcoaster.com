@@ -2,19 +2,14 @@ package views
 
 import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 import "fmt"
-import "os"
 import "strings"
 
-func getDiscordLoginURL() string {
-    return os.Getenv("DISCORD_LOGIN_URL")
-}
 
 templ Admin(loggedIn bool) {
     @Layout("Admin | Creator Coaster") {
         if !loggedIn {
             <div class="text-div">
-                {{ loginURL := getDiscordLoginURL() }}
-                <a href={ loginURL }>Log in</a>
+                <a href="/auth/discord/login?next=/admin/" hx-boost="false">Log in</a>
             </div>
         } else {
             @AdminLoggedInView()
@@ -31,7 +26,9 @@ templ AdminLoggedInView() {
         <br>
         <a href="/admin/manage-variable">Manage Variables</a>
         <hr>
-        <a href="/auth/discord/logout">Log out</a>
+        <form method="post" action="/auth/discord/logout?next=/admin/" hx-boost="false">
+            <button type="submit">Log out</button>
+        </form>
     </div> 
 }
 

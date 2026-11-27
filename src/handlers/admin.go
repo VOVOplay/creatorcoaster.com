@@ -1,124 +1,48 @@
 package handlers
 
 import (
-	"context"
-	"crypto/hmac"
-	"crypto/sha256"
-	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"net/http"
-	"net/url"
-	"os"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/VOVOplay/creatorcoaster.com/src/auth"
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 	"github.com/VOVOplay/creatorcoaster.com/src/views"
 	"github.com/a-h/templ"
-	"golang.org/x/oauth2"
 )
 
+const adminUserID uint64 = 758322333437394944
+
 type AdminHandler struct {
-	discordOAuthConfig *oauth2.Config
-	AdminUserID        string
-	isProduction       bool
-	cookieSecret       []byte
+	auth *auth.Auth
 }
 
-func NewAdminHandler(isProduction bool) *AdminHandler {
-	secret := os.Getenv("COOKIE_SECRET")
-
+func NewAdminHandler(auth *auth.Auth) *AdminHandler {
 	return &AdminHandler{
-		discordOAuthConfig: &oauth2.Config{
-			ClientID:     os.Getenv("DISCORD_CLIENT_ID"),
-			ClientSecret: os.Getenv("DISCORD_CLIENT_SECRET"),
-			RedirectURL:  os.Getenv("REDIRECT_URL"),
-			Endpoint: oauth2.Endpoint{
-				AuthURL:  "https://discord.com/api/oauth2/authorize",
-				TokenURL: "https://discord.com/api/oauth2/token",
-			},
-			Scopes: []string{"identify"},
-		},
-		AdminUserID:  "758322333437394944",
-		isProduction: isProduction,
-		cookieSecret: []byte(secret),
+		auth: auth,
 	}
 }
 
-type DiscordUser struct {
-	ID       string `json:"id"`
-	Username string `json:"username"`
-}
-
-func (h *AdminHandler) handleLogin(w http.ResponseWriter, r *http.Request) {
-	url := h.discordOAuthConfig.AuthCodeURL("state-pseudo-random")
-	http.Redirect(w, r, url, http.StatusTemporaryRedirect)
-}
-
-func (h *AdminHandler) HandleCallback(w http.ResponseWriter, r *http.Request) {
-	code := r.URL.Query().Get("code")
-	ctx := context.Background()
-
-	token, err := h.discordOAuthConfig.Exchange(ctx, code)
-	if err != nil {
-		http.Error(w, "Failed to exchange token", http.StatusInternalServerError)
-		return
+func (h *AdminHandler) hasAccess(r *http.Request) bool {
+	id, ok := h.auth.UserID(r)
+	if !ok {
+		return false
 	}
 
-	client := h.discordOAuthConfig.Client(ctx, token)
-	resp, err := client.Get("https://discord.com/api/users/@me")
-	if err != nil {
-		http.Error(w, "Failed to fetch user profile", http.StatusInternalServerError)
-		return
-	}
-	defer resp.Body.Close()
-
-	var user DiscordUser
-	if err := json.NewDecoder(resp.Body).Decode(&user); err != nil {
-		http.Error(w, "Failed to parse user profile", http.StatusInternalServerError)
-		return
+	if id != adminUserID {
+		return false
 	}
 
-	if user.ID != h.AdminUserID {
-		http.Error(w, "Unauthorized: You are not allowed to be here, go away.", http.StatusForbidden)
-		return
-	}
-
-	var useSecure bool
-	if h.isProduction {
-		useSecure = true
-	} else {
-		useSecure = false
-	}
-
-	signedVal := h.signValue(user.ID)
-
-	http.SetCookie(w, &http.Cookie{
-		Name:     "admin_session",
-		Value:    signedVal,
-		Path:     "/",
-		HttpOnly: true,
-		Secure:   useSecure,
-		SameSite: http.SameSiteLaxMode,
-	})
-
-	http.Redirect(w, r, "/admin/", http.StatusSeeOther)
+	return true
 }
 
 func (h *AdminHandler) HandleAdmin(w http.ResponseWriter, r *http.Request) {
-	sessionCookie, err := r.Cookie("admin_session")
-	if err != nil {
-		component := views.Admin(false)
-		component.Render(r.Context(), w)
-		return
-	}
-
-	if !h.hasAccess(sessionCookie.Value) {
+	if !h.hasAccess(r) {
 		component := views.Admin(false)
 		component.Render(r.Context(), w)
 		return
@@ -128,103 +52,27 @@ func (h *AdminHandler) HandleAdmin(w http.ResponseWriter, r *http.Request) {
 	component.Render(r.Context(), w)
 }
 
-func (h *AdminHandler) HandleAdminLogout(w http.ResponseWriter, r *http.Request) {
-	http.SetCookie(w, &http.Cookie{
-		Name:     "admin_session",
-		Value:    "",
-		Path:     "/",
-		MaxAge:   -1, // deletes cookie
-		HttpOnly: true,
-		Secure:   false,
-		SameSite: http.SameSiteLaxMode,
-	})
-	http.Redirect(w, r, "/admin/", http.StatusSeeOther)
-}
-
-// ---
-
-func (h *AdminHandler) signValue(value string) string {
-	mac := hmac.New(sha256.New, h.cookieSecret)
-	mac.Write([]byte(value))
-	signature := hex.EncodeToString(mac.Sum(nil))
-	return value + "." + signature
-}
-
-func (h *AdminHandler) verifyValue(signedValue string) (string, bool) {
-	parts := strings.Split(signedValue, ".")
-	if len(parts) != 2 {
-		return "", false
-	}
-	value, signatureHex := parts[0], parts[1]
-
-	signature, err := hex.DecodeString(signatureHex)
-	if err != nil {
-		return "", false
-	}
-
-	mac := hmac.New(sha256.New, h.cookieSecret)
-	mac.Write([]byte(value))
-	expectedMAC := mac.Sum(nil)
-
-	if hmac.Equal(signature, expectedMAC) {
-		return value, true
-	}
-	return "", false
-}
-
-func (h *AdminHandler) hasAccess(signedValue string) bool {
-	userID, valid := h.verifyValue(signedValue)
-	if !valid || userID != h.AdminUserID {
-		return false
-	}
-	return true
-}
-
-// --- DIFFERENT ADMIN PAGES
-
-func (h *AdminHandler) helperIsValidURL(URL *url.URL) bool {
-	pathSections := strings.Split(URL.Path, "/")
-	if len(pathSections) > 3 && pathSections[3] != "" {
-		return false
-	}
-	return true
-}
-
 func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.Request) {
-	sessionCookie, err := r.Cookie("admin_session")
-	if err != nil {
-		component := views.Admin(false)
-		component.Render(r.Context(), w)
-		return
-	}
-
-	if !h.hasAccess(sessionCookie.Value) {
-		component := views.Admin(false)
-		component.Render(r.Context(), w)
+	if !h.hasAccess(r) {
+		http.Redirect(w, r, "/admin/", http.StatusTemporaryRedirect)
 		return
 	}
 
 	var component templ.Component
-
-	if !h.helperIsValidURL(r.URL) {
-		component = views.NotFound()
-		component.Render(r.Context(), w)
-		return
-	}
 
 	switch r.PathValue("specificPage") {
 	case "upload-wiki":
 		rawCategories, err := database.GetRawWikiCategories()
 		if err != nil {
 			component = views.NotFound()
+		} else {
+			component = views.EditSpecificWikiArticle(myTypes.Article{}, rawCategories, database.GetAllVariables, markdown.GenerateHTMLFromString)
 		}
-
-		component = views.EditSpecificWikiArticle(myTypes.Article{}, rawCategories, database.GetAllVariables, markdown.GenerateHTMLFromString)
 	case "update-wiki":
 		requestedArticleName := r.URL.Query().Get("name")
-		requestedArticle, err := database.GetWikiArticleByName(requestedArticleName, markdown.GenerateHTMLFromString)
-		rawCategories, err := database.GetRawWikiCategories()
-		if err != nil {
+		requestedArticle, err1 := database.GetWikiArticleByName(requestedArticleName, markdown.GenerateHTMLFromString)
+		rawCategories, err2 := database.GetRawWikiCategories()
+		if err1 != nil || err2 != nil {
 			component = views.NotFound()
 		} else {
 			component = views.EditSpecificWikiArticle(requestedArticle, rawCategories, database.GetAllVariables, markdown.GenerateHTMLFromString)
@@ -252,26 +100,19 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		component = views.ManageBlogView(allBlogs)
 	// --
 	case "manage-variable":
-		standardVariables, channelVariables, roleUserVariables, errors := database.GetAllVariables()
-		component = views.ManageVariablesView(standardVariables, channelVariables, roleUserVariables, errors)
+		standardVariables, channelVariables, roleUserVariables, errs := database.GetAllVariables()
+		component = views.ManageVariablesView(standardVariables, channelVariables, roleUserVariables, errs)
 	default:
-		component = views.NotFound()
+		http.Redirect(w, r, "/admin/", http.StatusSeeOther)
+		return
 	}
 
 	component.Render(r.Context(), w)
 }
 
 func (h *AdminHandler) HandleAPI(w http.ResponseWriter, r *http.Request) {
-	sessionCookie, err := r.Cookie("admin_session")
-	if err != nil {
-		component := views.Admin(false)
-		component.Render(r.Context(), w)
-		return
-	}
-
-	if !h.hasAccess(sessionCookie.Value) {
-		component := views.Admin(false)
-		component.Render(r.Context(), w)
+	if !h.hasAccess(r) {
+		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
 
