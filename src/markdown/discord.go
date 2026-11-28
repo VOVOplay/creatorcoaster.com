@@ -6,6 +6,7 @@ import (
 	"unicode"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 )
 
@@ -165,12 +166,12 @@ func expandVariable(kind variableKind, name string) string {
 		case myTypes.User:
 			return "<@" + strconv.FormatUint(roleUserVariable.ID, 10) + ">"
 		default:
-			// TODO: log this
+			lg.Warn("Unknown `roleUserVariable.Type` encountered when expanding variable in discord markdown generation.")
 			return "[ERROR]"
 		}
 
 	default:
-		// TODO: log this
+		lg.Warn("Unknown variable type encountered when expanding variable in discord markdown generation.")
 		return "[ERROR]"
 	}
 }
