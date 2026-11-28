@@ -9,7 +9,7 @@ templ AboutUs(aboutUsText string, staffList []myTypes.StaffMember, databaseOkay 
             
             @templ.Raw(aboutUsText)
             
-            <h1 class="md-heading">Meet the team</h1>
+            <h1 class="md-heading">Our Team</h1>
             
             if databaseOkay && len(staffList) == 0 {
                 <p>Oh no, the staff team seems to be empty. This is definitely not a bug, everyone decided to leave at once.</p>

@@ -1,12 +1,12 @@
 # Privacy Policy
-**Last updated:** January 3, 2026
+**Last updated:** November 28, 2026
 
 This privacy policy covers how data is handled when you use the Creator Coaster Discord server and website (`creatorcoaster.com`). Creator Coaster is an independent, community-driven project and is not affiliated with a registered company.
 
 ---
 
 ## Website
-This website does not use cookies nor does it collect any information about you.
+The website uses a little bit of local storage to save the state of the wiki sidebar. Other than that, it does not use any cookies or any personal information.
 
 ---
 

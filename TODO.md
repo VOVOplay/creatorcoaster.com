@@ -6,7 +6,7 @@ Legend:
 ## TODO
 ➖ Designing and coding the landing page
 ❌ Managing/Uploading Categories in admin panel
-❌ Write the "About Us" page
+
 
 - Before release:
     - ❌ Set up a proper database

@@ -6,10 +6,10 @@ Why even make a website? Most discord servers definitely don't have one.
 
 At some point, me and a few other staff members realized how horribly decentralized all of the information about Creator Coaster was. We kind of solved this for the staff team with a knowledgebase forum channel in discord, but for everyone else, I wanted a better solution.
 
-The idea was for a website where all of the information could be stored, and have a system integrated with the bot for sharing that information. For example, parts of the wiki articles could be marked as a "variable" the bot would have access to. This would allow me to have messages in discord, that would contain some of the information (e. g. shorter version of an article) directly from the wiki. And vice-versa, I could use variables directly from discord for the wiki articles. A good example of this would be a way to link to discord channels directly from the wiki.
+The idea was for a website where all of the information could be stored, and have a system integrated with the bot for sharing that information. For example, parts of the wiki articles could be marked as a "variable" the bot would have access to. This would allow us to have messages in discord that would contain some of the information (e. g. shorter version of an article) directly from the wiki. And vice-versa, we could use discord channels or users in the articles directly to make sure they never get outdated.
 
 ## Ideology
-From the start, I wanted to make a **simple** website, more reminiscent of the older web. That's why it might look a little boring to some people, but I honestly couldn't love it more. A surprisingly big inspiration ended up being the [discord.py documentation](https://discordpy.readthedocs.io/) website, which (in my opinion) really strikes the balance between being usable and nice-looking. Another inspiration was [localhost8000.com](https://localhost8000.com/). I like the way that looks, and I even stole their fonts.
+From the start, I wanted to make a **simple** website, more reminiscent of the older web. That's why it might look a little boring to some people, but I think it strikes a good balance between pretty and usable. When it comes to the design, I essentially stole most of the colors and fonts from websites I thought looked good, I seriously suck at doing this from scratch, so this approach really helped it look good.
 
 ## Technologies
 - `Go`: The main language used on the backend for, well, everything
@@ -37,4 +37,4 @@ Well, originally I wanted to write my own markdown-inspired format for the wiki/
 If you're wondering why the bot isn't open source, it's because of a few things. First off the repo itself has some old credentials that shouldn't get leaked. A lot of script-kiddies also love to completely copy Creator Coaster, and I don't want them to straight up steal hundreds of hours of work I put into the bot. 
 
 ## Thank-yous
-Thank you to the whole CC Staff Team for motivating me to keep going with the website, `@eulmdev` for helping me with Go, and `@phi0ta` for motivating me to do the hard stuff I wanted to avoid.
+Big thanks to everyone who helped me with the design and gave me suggestions. I'd also like to thank `@eulmdev` for helping me with Go and writing some code for the website as well.
