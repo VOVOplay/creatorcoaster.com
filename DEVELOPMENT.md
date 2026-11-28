@@ -45,6 +45,9 @@ DISCORD_LOGIN_URL="" # The url for logging in, can be generated at "OAuth2 URL G
 
 COOKIE_SECRET="" # A randomly generated string for generating cookie hashes
 
+DISCORD_LOGGING_WEBHOOK_URL="" # The webhook URL for sending logs to
+LOG_DIRECTORY="" # The directory path for where to save log files 
+
 IS_PRODUCTION=0 # or 1 if it is production
 
 DB_DOCKER_PORT=WHATEVER:3306 # The valid docker-compose syntax for ports. The part before : is the port used to access it, and the part after is the internal port the database uses.

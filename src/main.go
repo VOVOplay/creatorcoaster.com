@@ -1,35 +1,45 @@
 package main
 
 import (
-	"fmt"
-	"log"
 	"net/http"
+	"os"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/auth"
 	"github.com/VOVOplay/creatorcoaster.com/src/config"
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/handlers"
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 )
 
 func main() {
 	config := config.GetConfig()
+	lg.SetupLogging(config.LoggingConfig)
+
 	db_err := database.Init(config)
 	if db_err != nil {
-		fmt.Println("Warning: Could not connect to database.")
+		lg.Warn("Could not connect to the database")
 		database.Close()
 	}
 	defer database.Close()
 
 	auth, err := auth.New(auth.BuildAuthConfigFromEnv(config.IsProduction))
 	if err != nil {
-		log.Fatal(err)
+		lg.Errorf("Failed to initialize auth: %d", err)
+		database.Close()
+		os.Exit(1)
+	}
+
+	for true {
+		lg.Info("test")
 	}
 
 	router := configureRouter(auth)
 
 	err = http.ListenAndServe(config.Port, router)
 	if err != nil {
-		log.Fatal("Server crashed: ", err)
+		lg.Errorf("Server crashed: %d", err)
+		database.Close()
+		os.Exit(1)
 	}
 }
 

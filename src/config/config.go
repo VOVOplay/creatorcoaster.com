@@ -14,6 +14,7 @@ type Config struct {
 	Port           string // The port which the program should be served on
 	IsProduction   bool   // Is this prod?
 	DatabaseConfig DatabaseConfig
+	LoggingConfig  LoggingConfig
 }
 
 // The configuration used to connect to the database
@@ -22,6 +23,11 @@ type DatabaseConfig struct {
 	Address  string
 	Name     string
 	Password string
+}
+
+type LoggingConfig struct {
+	DiscordLoggingWebhookURL string
+	LogDirectory             string
 }
 
 // Gets all of the config from enviromental variables.
@@ -49,6 +55,10 @@ func GetConfig() Config {
 			Address:  os.Getenv("DB_ADDRESS"),
 			Name:     os.Getenv("DB_NAME"),
 			Password: os.Getenv("DB_PASSWORD"),
+		},
+		LoggingConfig: LoggingConfig{
+			DiscordLoggingWebhookURL: os.Getenv("DISCORD_LOGGING_WEBHOOK_URL"),
+			LogDirectory:             os.Getenv("LOG_DIRECTORY"),
 		},
 	}
 }
