@@ -7,7 +7,6 @@ Legend:
 ➖ Designing and coding the landing page
 ❌ Managing/Uploading Categories in admin panel
 ❌ Write the "About Us" page
-❌ Logging system
 
 - Before release:
     - ❌ Set up a proper database

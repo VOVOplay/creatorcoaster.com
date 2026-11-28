@@ -29,10 +29,6 @@ func main() {
 		os.Exit(1)
 	}
 
-	for true {
-		lg.Info("test")
-	}
-
 	router := configureRouter(auth)
 
 	err = http.ListenAndServe(config.Port, router)
