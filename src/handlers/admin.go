@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/auth"
+	"github.com/VOVOplay/creatorcoaster.com/src/config"
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
@@ -19,12 +20,14 @@ import (
 const adminUserID uint64 = 758322333437394944
 
 type AdminHandler struct {
-	auth *auth.Auth
+	config config.Config
+	auth   *auth.Auth
 }
 
-func NewAdminHandler(auth *auth.Auth) *AdminHandler {
+func NewAdminHandler(config config.Config, auth *auth.Auth) *AdminHandler {
 	return &AdminHandler{
-		auth: auth,
+		auth:   auth,
+		config: config,
 	}
 }
 
@@ -79,7 +82,7 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		}
 
 	case "manage-wiki":
-		allWikiArticles, _ := database.GetAllWikiArticles()
+		allWikiArticles, _ := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
 		component = views.ManageWikiView(allWikiArticles)
 	// --
 	case "upload-blog":
@@ -276,7 +279,7 @@ func (h *AdminHandler) handleSidebarPreview(w http.ResponseWriter, r *http.Reque
 		http.Error(w, "Failed to parse form.", http.StatusBadRequest)
 	}
 
-	allArticles, err := database.GetAllWikiArticles()
+	allArticles, err := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
 	if err != nil {
 		http.Error(w, "Failed to get all articles for sidebar", http.StatusInternalServerError)
 	}

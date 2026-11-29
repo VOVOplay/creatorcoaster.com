@@ -182,7 +182,7 @@ func GetBlogByName(name string, renderer func(string) string) (myTypes.Article, 
 
 // Gets all of the wiki articles.
 // The HTML field is missing in all of the articles.
-func GetAllWikiArticles() ([]myTypes.Article, error) {
+func GetAllWikiArticles(firstArticleName string) ([]myTypes.Article, error) {
 	if isOffline() {
 		return []myTypes.Article{}, myTypes.ErrDatabseOffline
 	}
@@ -211,7 +211,7 @@ func GetAllWikiArticles() ([]myTypes.Article, error) {
 
 		wikiArticle.Type = myTypes.WikiArticle
 
-		if wikiArticle.Name == myTypes.FirstArticleName {
+		if wikiArticle.Name == firstArticleName {
 			wikiArticle.Info.IsFirstWikiArticle = true
 		}
 

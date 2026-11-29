@@ -17,7 +17,7 @@ type ArticleInfo struct {
 	Author             string // [BLOG] The author of the article
 	AuthorPFPLink      string // [BLOG] The PFP link of the author
 	ReadTime           string // [BLOG] The approximate calculation of the read time
-	IsFirstWikiArticle bool   // [WIKI] A flag to denote the first wiki article
+	IsFirstWikiArticle bool   // [WIKI] A flag to denote the first (default) wiki article
 }
 
 type ArticleSection struct {
@@ -26,8 +26,6 @@ type ArticleSection struct {
 	Article  Article // The article in which the section is located
 }
 
-// Used for making /wiki/ load that, and also to mark it as the first article in article.Info.IsFirstArticle
-var FirstArticleName string = "introduction"
 var RootCategoryId int = -1
 
 type ArticleType int

@@ -46,7 +46,9 @@ DISCORD_LOGIN_URL="" # The url for logging in, can be generated at "OAuth2 URL G
 COOKIE_SECRET="" # A randomly generated string for generating cookie hashes
 
 DISCORD_LOGGING_WEBHOOK_URL="" # The webhook URL for sending logs to
-LOG_DIRECTORY="" # The directory path for where to save log files 
+LOG_DIRECTORY="" # The directory path for where to save log files
+
+WIKI_FIRST_ARTICLE_NAME="" # The name of the first (default) wiki article that should open when loading the wiki page. If an article with this name doesn't exist in the database, the wiki doesn't load.
 
 IS_PRODUCTION=0 # or 1 if it is production
 

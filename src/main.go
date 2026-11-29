@@ -29,7 +29,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	router := configureRouter(auth)
+	router := configureRouter(config, auth)
 
 	err = http.ListenAndServe(config.Port, router)
 	if err != nil {
@@ -39,7 +39,7 @@ func main() {
 	}
 }
 
-func configureRouter(auth *auth.Auth) *http.ServeMux {
+func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	router := http.NewServeMux()
 
 	// Static
@@ -47,9 +47,9 @@ func configureRouter(auth *auth.Auth) *http.ServeMux {
 	router.Handle("GET /static/", http.StripPrefix("/static/", fileServer))
 
 	pageHandler := handlers.NewPageHandler()
-	wikiHandler := handlers.NewWikiHandler()
+	wikiHandler := handlers.NewWikiHandler(config.WikiConfig)
 	blogHandler := handlers.NewBlogHandler()
-	adminHandler := handlers.NewAdminHandler(auth)
+	adminHandler := handlers.NewAdminHandler(config, auth)
 
 	router.HandleFunc("GET /", pageHandler.HandleHome)
 	router.HandleFunc("GET /about/", pageHandler.HandleAbout)

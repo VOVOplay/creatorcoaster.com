@@ -15,6 +15,7 @@ type Config struct {
 	IsProduction   bool   // Is this prod?
 	DatabaseConfig DatabaseConfig
 	LoggingConfig  LoggingConfig
+	WikiConfig     WikiConfig
 }
 
 // The configuration used to connect to the database
@@ -28,6 +29,10 @@ type DatabaseConfig struct {
 type LoggingConfig struct {
 	DiscordLoggingWebhookURL string
 	LogDirectory             string
+}
+
+type WikiConfig struct {
+	FirstArticleName string
 }
 
 // Gets all of the config from enviromental variables.
@@ -59,6 +64,9 @@ func GetConfig() Config {
 		LoggingConfig: LoggingConfig{
 			DiscordLoggingWebhookURL: os.Getenv("DISCORD_LOGGING_WEBHOOK_URL"),
 			LogDirectory:             os.Getenv("LOG_DIRECTORY"),
+		},
+		WikiConfig: WikiConfig{
+			FirstArticleName: os.Getenv("WIKI_FIRST_ARTICLE_NAME"),
 		},
 	}
 }

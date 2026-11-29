@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/VOVOplay/creatorcoaster.com/src/config"
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
@@ -17,10 +18,13 @@ var InvalidArticleName error = errors.New("Invalid article name")
 var ArticleNotFound error = errors.New("Article Not Found")
 
 type WikiHandler struct {
+	wikiConfig config.WikiConfig
 }
 
-func NewWikiHandler() *WikiHandler {
-	return &WikiHandler{}
+func NewWikiHandler(wikiConfig config.WikiConfig) *WikiHandler {
+	return &WikiHandler{
+		wikiConfig: wikiConfig,
+	}
 }
 
 func (h *WikiHandler) HandleWiki(w http.ResponseWriter, r *http.Request) {
@@ -38,7 +42,7 @@ func (h *WikiHandler) HandleWiki(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	allArticles, err := database.GetAllWikiArticles()
+	allArticles, err := database.GetAllWikiArticles(h.wikiConfig.FirstArticleName)
 	if err != nil {
 		component := views.NotFound()
 		component.Render(r.Context(), w)
@@ -63,7 +67,7 @@ func (h *WikiHandler) HandleWiki(w http.ResponseWriter, r *http.Request) {
 
 func (h *WikiHandler) findWhichArticleWasRequested(r *http.Request) (string, error) {
 	if r.URL.String() == "/wiki/" {
-		return myTypes.FirstArticleName, nil
+		return h.wikiConfig.FirstArticleName, nil
 	} else {
 		URL := r.URL.String()
 		splitURL := strings.Split(URL, "/")
