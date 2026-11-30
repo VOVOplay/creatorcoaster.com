@@ -40,8 +40,3 @@ type RoleUserVariable struct {
 	ID           uint64       // The ID of the role/user
 	Type         RoleUserType // Which type it is (myTypes.RoleUserType)
 }
-
-// ---
-
-// This is the whole part before the actual channel id
-var ChannelPartialURL string = "https://discord.com/channels/1075932452842909806/"

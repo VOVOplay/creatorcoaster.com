@@ -1,6 +1,7 @@
 package main
 
 import (
+	"log"
 	"net/http"
 	"os"
 
@@ -9,10 +10,15 @@ import (
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/handlers"
 	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
+	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
 )
 
 func main() {
-	config := config.GetConfig()
+	config, err := config.GetConfig()
+	if err != nil {
+		log.Fatal("Could not load .env file.")
+	}
+
 	lg.SetupLogging(config.LoggingConfig)
 
 	db_err := database.Init(config)
@@ -28,6 +34,8 @@ func main() {
 		database.Close()
 		os.Exit(1)
 	}
+
+	markdown.Init(config.MarkdownConfig)
 
 	router := configureRouter(config, auth)
 

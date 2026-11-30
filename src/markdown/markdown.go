@@ -3,6 +3,8 @@ package markdown
 import (
 	"bytes"
 
+	"github.com/VOVOplay/creatorcoaster.com/src/config"
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 	"github.com/microcosm-cc/bluemonday"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/parser"
@@ -10,6 +12,18 @@ import (
 	"github.com/yuin/goldmark/renderer/html"
 	"github.com/yuin/goldmark/util"
 )
+
+type markdownData struct {
+	policy         bluemonday.Policy
+	markdownConfig config.MarkdownConfig
+}
+
+var mdData *markdownData
+
+func Init(markdownConfig config.MarkdownConfig) {
+	mdData.policy = configurePolicy()
+	mdData.markdownConfig = markdownConfig
+}
 
 func configurePolicy() bluemonday.Policy {
 	policy := *bluemonday.NewPolicy()
@@ -36,6 +50,11 @@ func configurePolicy() bluemonday.Policy {
 // Generates HTML from a string source.
 // This uses all of the custom styling.
 func GenerateHTMLFromString(sourceString string) string {
+	if mdData == nil {
+		lg.Errorf("Markdown generator was not initialized")
+		return `<p class="md-paragraph">Could not generate HTML.</p>`
+	}
+
 	strippedString := StripArticleSectionSyntaxFromArticle(sourceString)
 
 	source := []byte(strippedString)
@@ -71,6 +90,7 @@ func GenerateHTMLFromString(sourceString string) string {
 	var buf bytes.Buffer
 	err := md.Convert(source, &buf)
 	if err != nil {
+		lg.Errorf("Could not generate HTML from markdown: %d", err)
 		return `<p class="md-paragraph">Could not generate HTML.</p>`
 	}
 

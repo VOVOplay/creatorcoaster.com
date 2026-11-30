@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
-	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/parser"
@@ -14,7 +13,9 @@ import (
 	"github.com/yuin/goldmark/util"
 )
 
-type VariableExtension struct{}
+type VariableExtension struct {
+	channelPartialURL string
+}
 
 func (e *VariableExtension) Extend(m goldmark.Markdown) {
 	m.Parser().AddOptions(
@@ -27,7 +28,7 @@ func (e *VariableExtension) Extend(m goldmark.Markdown) {
 	m.Renderer().AddOptions(
 		renderer.WithNodeRenderers(
 			util.Prioritized(&CustomVariableRenderer{}, 500),
-			util.Prioritized(&CustomChannelVariableRenderer{}, 499),
+			util.Prioritized(&CustomChannelVariableRenderer{e.channelPartialURL}, 499),
 			util.Prioritized(&CustomRoleUserVariableRenderer{}, 498),
 		),
 	)
@@ -156,7 +157,9 @@ func (p *ChannelVariableParser) Parse(parent ast.Node, block text.Reader, pc par
 
 // ---
 
-type CustomChannelVariableRenderer struct{}
+type CustomChannelVariableRenderer struct {
+	channelPartialURL string
+}
 
 func (r *CustomChannelVariableRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
 	reg.Register(KindChannelVariable, r.renderChannelVariable)
@@ -172,7 +175,7 @@ func (r *CustomChannelVariableRenderer) renderChannelVariable(w util.BufWriter, 
 			return ast.WalkContinue, nil
 		}
 
-		fmt.Fprintf(w, `<a href="%v%v" target="_blank"><span class="md-discord-mention"># %v</span></a>`, myTypes.ChannelPartialURL, channel.ID, channel.ChannelName)
+		fmt.Fprintf(w, `<a href="%v%v" target="_blank"><span class="md-discord-mention"># %v</span></a>`, r.channelPartialURL, channel.ID, channel.ChannelName)
 	}
 
 	return ast.WalkContinue, nil

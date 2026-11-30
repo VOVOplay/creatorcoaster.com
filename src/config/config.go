@@ -1,7 +1,6 @@
 package config
 
 import (
-	"log"
 	"os"
 	"strconv"
 
@@ -16,6 +15,7 @@ type Config struct {
 	DatabaseConfig DatabaseConfig
 	LoggingConfig  LoggingConfig
 	WikiConfig     WikiConfig
+	MarkdownConfig MarkdownConfig
 }
 
 // The configuration used to connect to the database
@@ -35,12 +35,16 @@ type WikiConfig struct {
 	FirstArticleName string
 }
 
+type MarkdownConfig struct {
+	ChannelPartialURL string
+}
+
 // Gets all of the config from enviromental variables.
 // This includes the database configuration as well.
-func GetConfig() Config {
+func GetConfig() (Config, error) {
 	err := godotenv.Load("./config/.env")
 	if err != nil {
-		log.Fatal("Could not load .env file. Crashing.")
+		return Config{}, err
 	}
 
 	isProductionInt, _ := strconv.Atoi(os.Getenv("IS_PRODUCTION"))
@@ -68,5 +72,8 @@ func GetConfig() Config {
 		WikiConfig: WikiConfig{
 			FirstArticleName: os.Getenv("WIKI_FIRST_ARTICLE_NAME"),
 		},
-	}
+		MarkdownConfig: MarkdownConfig{
+			ChannelPartialURL: os.Getenv("CHANNEL_PARTIAL_URL"),
+		},
+	}, nil
 }

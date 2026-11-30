@@ -50,6 +50,8 @@ LOG_DIRECTORY="" # The directory path for where to save log files
 
 WIKI_FIRST_ARTICLE_NAME="" # The name of the first (default) wiki article that should open when loading the wiki page. If an article with this name doesn't exist in the database, the wiki doesn't load.
 
+CHANNEL_PARTIAL_URL="https://discord.com/channels/<YOUR_DISCORD_GUILD_ID>/" # The part of a channel URL before the actual channel ID. Used in generating channel variables for HTML.
+
 IS_PRODUCTION=0 # or 1 if it is production
 
 DB_DOCKER_PORT=WHATEVER:3306 # The valid docker-compose syntax for ports. The part before : is the port used to access it, and the part after is the internal port the database uses.
