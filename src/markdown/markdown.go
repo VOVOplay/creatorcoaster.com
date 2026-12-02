@@ -21,8 +21,10 @@ type markdownData struct {
 var mdData *markdownData
 
 func Init(markdownConfig config.MarkdownConfig) {
-	mdData.policy = configurePolicy()
-	mdData.markdownConfig = markdownConfig
+	mdData = &markdownData{
+		policy:         configurePolicy(),
+		markdownConfig: markdownConfig,
+	}
 }
 
 func configurePolicy() bluemonday.Policy {

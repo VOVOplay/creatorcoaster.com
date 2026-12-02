@@ -3,7 +3,7 @@ package views
 import "fmt"
 import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 
-templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, currentArticle myTypes.Article, debug bool)  {
+templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, currentArticle myTypes.Article, showDebugInfo bool, showEditButtons bool)  {
     for _, categoryItem := range currentCategoryLevel {
         switch item := categoryItem.(type) {
         case *myTypes.Article:
@@ -20,7 +20,7 @@ templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, cu
 					elementClass += " sidebar-element-selected"
 				}
 			}}
-			if debug {
+			if showDebugInfo {
 				<a href={ articlePath } hx-preload="mouseover" class={ elementClass }>{ item.PrettyName } <span class="md-tiny-text sidebar-debug-info">[{ item.SortOrder }]</span></a>
 			} else {
             	<a href={ articlePath } hx-preload="mouseover" class={ elementClass }>{ item.PrettyName }</a>
@@ -28,21 +28,33 @@ templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, cu
 
         case *myTypes.Category:
             <div class="sidebar-category">
-				if debug {
-					<button class="category-button sidebar-element" id={ item.Id } data-category-id={ item.Id }><img class="folder" src="/static/assets/folder.svg">{ item.Name } <span class="md-tiny-text sidebar-debug-info">[{ item.SortOrder }]</span><img class="chevron" src="/static/assets/chevron.svg"></button>
-				} else {
-					<button class="category-button sidebar-element" id={ item.Id } data-category-id={ item.Id }><img class="folder" src="/static/assets/folder.svg">{ item.Name }<img class="chevron" src="/static/assets/chevron.svg"></button>
-				}
+				{{
+					editCategoryURL := fmt.Sprintf("/admin/update-category?id=%v", item.Id)
+
+					var categoryButtonHTML string
+					categoryButtonHTML += fmt.Sprintf(`<button class="category-button sidebar-element" id="%v" data-category-id="%v"><img class="folder" src="/static/assets/folder.svg">%v`, item.Id, item.Id, item.Name)
+					
+					if showDebugInfo {
+						categoryButtonHTML += fmt.Sprintf(`<span class="md-tiny-text sidebar-debug-info">[%v]</span>`, item.SortOrder)
+					}
+
+					if showEditButtons {
+						categoryButtonHTML += fmt.Sprintf(`<a href=%v>[E]</a>`, editCategoryURL)
+					}
+
+					categoryButtonHTML += `<img class="chevron" src="/static/assets/chevron.svg"></button>`
+				}}
+				@templ.Raw(categoryButtonHTML)
                 
 				<div class="sidebar-category-list">
-                    @renderCurrentCategoryLevel(item.Elements, currentArticle, debug)
+                    @renderCurrentCategoryLevel(item.Elements, currentArticle, showDebugInfo, showEditButtons)
                 </div>
             </div>
         }
     }
 }
 
-templ Sidebar(article myTypes.Article, categoryItems []myTypes.CategoryItem, debug bool) {
+templ Sidebar(article myTypes.Article, categoryItems []myTypes.CategoryItem, showDebugInfo bool, showEditButtons bool) {
 	<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 	<button type="button" class="mobile-sidebar-toggle">
 		<img src="/static/assets/arrow-right.svg" class="sidebar-arrow" alt="Toggle Sidebar"/>
@@ -50,7 +62,7 @@ templ Sidebar(article myTypes.Article, categoryItems []myTypes.CategoryItem, deb
 	<div class="sidebar" id="wiki-sidebar">
 		<div class="sidebar-category">
 			<div class="sidebar-category-list-first">
-				@renderCurrentCategoryLevel(categoryItems, article, debug)
+				@renderCurrentCategoryLevel(categoryItems, article, showDebugInfo, showEditButtons)
 			</div>
 		</div>
 	</div>
@@ -80,7 +92,7 @@ templ Sidebar(article myTypes.Article, categoryItems []myTypes.CategoryItem, deb
 templ WikiLayout(article myTypes.Article, categoryItems []myTypes.CategoryItem) {
     @Layout(fmt.Sprintf("%v | Creator Coaster", article.PrettyName)) {
         <div class="wiki-container">
-            @Sidebar(article, categoryItems, false)
+            @Sidebar(article, categoryItems, false, false)
             <div class="free-wiki-area">
                 <div class="text-div">
                     @GenericArticle(article)

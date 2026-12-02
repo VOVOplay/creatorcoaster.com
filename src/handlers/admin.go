@@ -84,6 +84,29 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 	case "manage-wiki":
 		allWikiArticles, _ := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
 		component = views.ManageWikiView(allWikiArticles)
+	case "manage-categories":
+		rawCategories, _ := database.GetRawWikiCategories()
+		allArticles, _ := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
+		categoryItems := createCategoryItems(rawCategories, allArticles)
+		component = views.ManageWikiCategoriesView(categoryItems)
+	case "upload-category":
+		rawCategories, _ := database.GetRawWikiCategories()
+		allArticles, _ := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
+		component = views.EditSpecificWikiCategory(myTypes.RawCategory{}, rawCategories, allArticles)
+	case "update-category":
+		requestedCategoryIdString := r.URL.Query().Get("id")
+		requestedCategoryId, err1 := strconv.Atoi(requestedCategoryIdString)
+
+		requestedCategory, err2 := database.GetRawWikiCategoryById(requestedCategoryId)
+
+		rawCategories, err3 := database.GetRawWikiCategories()
+		allArticles, err4 := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
+
+		if err1 != nil || err2 != nil || err3 != nil || err4 != nil {
+			component = views.NotFound()
+		} else {
+			component = views.EditSpecificWikiCategory(requestedCategory, rawCategories, allArticles)
+		}
 	// --
 	case "upload-blog":
 		allBlogs, _ := database.GetAllBlogs()
@@ -130,6 +153,8 @@ func (h *AdminHandler) HandleAPI(w http.ResponseWriter, r *http.Request) {
 		h.handleWikiPreview(w, r)
 	case "preview-wiki-sidebar":
 		h.handleSidebarPreview(w, r)
+	case "preview-wiki-sidebar-for-category-upload":
+		h.handleSidebarPreviewForCategoryPage(w, r)
 	// --
 	case "upload-blog":
 		h.handleBlogUpload(w, r)
@@ -317,7 +342,7 @@ func (h *AdminHandler) handleSidebarPreview(w http.ResponseWriter, r *http.Reque
 	categoryItems := createCategoryItems(rawCategories, allArticles)
 
 	w.Write([]byte("<b>Do not click any of the links in the sidebar.</b>"))
-	component := views.Sidebar(currentArticle, categoryItems, true)
+	component := views.Sidebar(currentArticle, categoryItems, true, false)
 	component.Render(r.Context(), w)
 }
 
@@ -735,5 +760,70 @@ func (h *AdminHandler) handleShowEditVariableCard(w http.ResponseWriter, r *http
 		component = views.EditRoleUserVariableCard(roleUserVariable)
 	}
 
+	component.Render(r.Context(), w)
+}
+
+func helperAssembleRawCategory(r *http.Request) myTypes.RawCategory {
+	name := r.FormValue("name")
+	parentCategoryIdString := r.FormValue("parent-category-id")
+	parentCategoryId, err := strconv.Atoi(parentCategoryIdString)
+	if err != nil {
+		parentCategoryId = myTypes.RootCategoryId
+	}
+
+	sortOrderString := r.FormValue("sort-order")
+	sortOrder, err := strconv.Atoi(sortOrderString)
+	if err != nil {
+		sortOrder = 999
+	}
+
+	return myTypes.RawCategory{
+		Name:             name,
+		ParentCategoryId: parentCategoryId,
+		SortOrder:        sortOrder,
+	}
+}
+
+func (h *AdminHandler) handleSidebarPreviewForCategoryPage(w http.ResponseWriter, r *http.Request) {
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form.", http.StatusBadRequest)
+	}
+
+	allArticles, err := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
+	if err != nil {
+		http.Error(w, "Failed to get all articles for sidebar", http.StatusInternalServerError)
+	}
+	rawCategories, err := database.GetRawWikiCategories()
+	if err != nil {
+		http.Error(w, "Failed to get raw categories for sidebar", http.StatusInternalServerError)
+	}
+
+	currentRawCategory := helperAssembleRawCategory(r)
+
+	previousName := r.FormValue("previous-name")
+
+	isAlreadyInDatabase := false
+	if slices.ContainsFunc(rawCategories, func(rawCategory myTypes.RawCategory) bool {
+		return rawCategory.Name == previousName
+	}) {
+		isAlreadyInDatabase = true
+	}
+
+	if isAlreadyInDatabase {
+		for i, rawCategory := range rawCategories { // find the old one and replace it with the current one
+			if rawCategory.Name == previousName {
+				rawCategories[i] = currentRawCategory
+				break
+			}
+		}
+	} else {
+		rawCategories = append(rawCategories, currentRawCategory)
+	}
+
+	categoryItems := createCategoryItems(rawCategories, allArticles)
+
+	w.Write([]byte("<b>Do not click any of the links in the sidebar.</b>"))
+	component := views.Sidebar(myTypes.Article{}, categoryItems, true, true)
 	component.Render(r.Context(), w)
 }

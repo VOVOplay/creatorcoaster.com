@@ -21,6 +21,8 @@ templ Admin(loggedIn bool) {
 templ AdminLoggedInView() {
     <div class="text-div">
         <a href="/admin/manage-wiki">Manage Wiki</a>
+        |
+        <a href="/admin/manage-categories">Manage Categories</a>
         <br>
         <a href="/admin/manage-blog">Manage Blog Posts</a>
         <br>
@@ -674,4 +676,106 @@ templ EditRoleUserVariableCard(roleUserVariable myTypes.RoleUserVariable) {
         </div>
         <button type="submit" class="submit-button">Submit</button>
     </form>
+}
+
+// --- Categories
+
+// Manage categories view which is the sidebar with a third debug mode
+
+templ ManageWikiCategoriesView(categoryItems []myTypes.CategoryItem) {
+    @Layout("Manage Categories | Admin | Creator Coaster") {
+        <h1 class="md-heading">Manage Categories</h1>
+        <a href="javascript:history.back()">Go back</a>
+        <br>
+        <a href="/admin/upload-category">Upload New</a>
+        @Sidebar(myTypes.Article{}, categoryItems, true, true)
+    }
+}
+
+templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategories []myTypes.RawCategory, allArticles []myTypes.Article) {
+    @Layout("Upload Category | Admin | Creator Coaster") {
+        {{
+            isNewArticle := requestedCategory == myTypes.RawCategory{}
+
+            heading := "Category Upload"
+            if !isNewArticle {
+                heading = "Edit Category"
+            }
+
+            API := "/api/admin/upload-category"
+            if !isNewArticle {
+                API = "/api/admin/update-category"
+            }
+
+            var previousName string
+            if !isNewArticle {
+                previousName = requestedCategory.Name
+            }
+
+
+            // These values will be an empty string if it's a new article, therefore we can use them in the HTML even if it's a new article
+            var nameValue string
+            var sortOrderValue int
+
+            var currentParentCategoryId int
+            if !isNewArticle {
+                nameValue = requestedCategory.Name
+                sortOrderValue = requestedCategory.SortOrder
+
+                currentParentCategoryId = requestedCategory.ParentCategoryId
+            }
+
+        }}
+        <div class="fill-screen-div">
+            <div class="admin-half-page right-border">
+                <a href="javascript:history.back()">Go back</a>
+                <h2 class="md-heading">{ heading }</h2>
+                <form hx-post={ API } hx-target="#response-section" hx-swap="innerHTML" class="admin-form">
+                    // Hidden field for the old name
+                    if !isNewArticle {
+                        <input class="hidden" type="text" id="previous-name" name="previous-name" value={ previousName } required>
+                    }
+
+                    <div>
+                        <label for="name">Category name:</label>
+                        <br>
+                        <input type="text" id="name" name="name" value={ nameValue } required>
+                    </div>
+                    <div>
+                        <label for="parent-category-id">Parent Category:</label>
+                        <br>
+                        <select name="parent-category-id" id="parent-category-id" required>
+                            <option value={ myTypes.RootCategoryId }>root</option>
+                            for _, rawCategory := range rawCategories {
+                                if rawCategory.Id != currentParentCategoryId {
+                                    <option value={ rawCategory.Id }>{ rawCategory.Name }</option>
+                                } else {
+                                    <option value={ rawCategory.Id } selected>{ rawCategory.Name }</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sort-order">Sort order:</label>
+                        <br>
+                        <input type="number" id="sort-order" name="sort-order" value={ sortOrderValue } required>
+                    </div>
+
+                    <button hx-post="/api/admin/preview-wiki-sidebar-for-category-upload" hx-target="#preview-contents" hx-swap="innerHTML" class="preview-button">Preview Sidebar</button>
+                    |
+                    <button type="submit" class="submit-button">Submit</button>
+                </form>
+                <div id="response-section"></div>
+            </div>
+            <div class="admin-half-page">
+                <div class="free-area-for-text">
+                    <div class="text-div">
+                        <div id="preview-contents">
+                            <h2 class="md-heading">Preview Section</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 }
