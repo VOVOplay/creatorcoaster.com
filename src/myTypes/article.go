@@ -75,3 +75,11 @@ func (a *Article) GetName() string {
 func (c *Category) GetName() string {
 	return c.Name
 }
+
+// When everything is false, that's the default state for the public
+type SidebarRenderConfig struct {
+	ShowDebugInfo           bool
+	ShowEditButton          bool
+	DisableArticleLinks     bool
+	DisableArticleRendering bool
+}

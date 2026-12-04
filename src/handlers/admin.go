@@ -341,8 +341,7 @@ func (h *AdminHandler) handleSidebarPreview(w http.ResponseWriter, r *http.Reque
 
 	categoryItems := createCategoryItems(rawCategories, allArticles)
 
-	w.Write([]byte("<b>Do not click any of the links in the sidebar.</b>"))
-	component := views.Sidebar(currentArticle, categoryItems, true, false)
+	component := views.Sidebar(currentArticle, categoryItems, myTypes.SidebarRenderConfig{ShowDebugInfo: true, DisableArticleLinks: true})
 	component.Render(r.Context(), w)
 }
 
@@ -823,7 +822,6 @@ func (h *AdminHandler) handleSidebarPreviewForCategoryPage(w http.ResponseWriter
 
 	categoryItems := createCategoryItems(rawCategories, allArticles)
 
-	w.Write([]byte("<b>Do not click any of the links in the sidebar.</b>"))
-	component := views.Sidebar(myTypes.Article{}, categoryItems, true, true)
+	component := views.Sidebar(myTypes.Article{}, categoryItems, myTypes.SidebarRenderConfig{ShowDebugInfo: true, DisableArticleLinks: true})
 	component.Render(r.Context(), w)
 }

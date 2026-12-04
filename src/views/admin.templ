@@ -688,7 +688,7 @@ templ ManageWikiCategoriesView(categoryItems []myTypes.CategoryItem) {
         <a href="javascript:history.back()">Go back</a>
         <br>
         <a href="/admin/upload-category">Upload New</a>
-        @Sidebar(myTypes.Article{}, categoryItems, true, true)
+        @Sidebar(myTypes.Article{}, categoryItems, myTypes.SidebarRenderConfig{ShowDebugInfo: true, ShowEditButton: true, DisableArticleLinks: true, DisableArticleRendering: true})
     }
 }
 
