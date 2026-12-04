@@ -30,7 +30,7 @@ func main() {
 
 	auth, err := auth.New(auth.BuildAuthConfigFromEnv(config.IsProduction))
 	if err != nil {
-		lg.Errorf("Failed to initialize auth: %d", err)
+		lg.Errorf("Failed to initialize auth: %v", err)
 		database.Close()
 		os.Exit(1)
 	}
@@ -39,6 +39,7 @@ func main() {
 
 	router := configureRouter(config, auth)
 
+	lg.Infof("Server starting on port %v", config.Port)
 	err = http.ListenAndServe(config.Port, router)
 	if err != nil {
 		lg.Errorf("Server crashed: %d", err)

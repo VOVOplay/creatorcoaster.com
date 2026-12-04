@@ -5,7 +5,7 @@ Legend:
 
 ## TODO
 ➖ Designing and coding the landing page
-❌ Managing/Uploading Categories in admin panel
+➖ Managing/Uploading Categories in admin panel
 
 
 - Before release:
