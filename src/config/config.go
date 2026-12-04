@@ -1,6 +1,7 @@
 package config
 
 import (
+	"log"
 	"os"
 	"strconv"
 
@@ -47,7 +48,7 @@ func GetConfig() (Config, error) {
 		return Config{}, err
 	}
 
-	isProductionInt, _ := strconv.Atoi(os.Getenv("IS_PRODUCTION"))
+	isProductionInt, _ := strconv.Atoi(getEnvVar("IS_PRODUCTION"))
 
 	var isProduction bool
 	if isProductionInt == 0 {
@@ -57,23 +58,31 @@ func GetConfig() (Config, error) {
 	}
 
 	return Config{
-		Port:         os.Getenv("INTERNAL_PORT"),
+		Port:         getEnvVar("INTERNAL_PORT"),
 		IsProduction: isProduction,
 		DatabaseConfig: DatabaseConfig{
-			User:     os.Getenv("DB_USER"),
-			Address:  os.Getenv("DB_ADDRESS"),
-			Name:     os.Getenv("DB_NAME"),
-			Password: os.Getenv("DB_PASSWORD"),
+			User:     getEnvVar("DB_USER"),
+			Address:  getEnvVar("DB_ADDRESS"),
+			Name:     getEnvVar("DB_NAME"),
+			Password: getEnvVar("DB_PASSWORD"),
 		},
 		LoggingConfig: LoggingConfig{
-			DiscordLoggingWebhookURL: os.Getenv("DISCORD_LOGGING_WEBHOOK_URL"),
-			LogDirectory:             os.Getenv("LOG_DIRECTORY"),
+			DiscordLoggingWebhookURL: getEnvVar("DISCORD_LOGGING_WEBHOOK_URL"),
+			LogDirectory:             getEnvVar("LOG_DIRECTORY"),
 		},
 		WikiConfig: WikiConfig{
-			FirstArticleName: os.Getenv("WIKI_FIRST_ARTICLE_NAME"),
+			FirstArticleName: getEnvVar("WIKI_FIRST_ARTICLE_NAME"),
 		},
 		MarkdownConfig: MarkdownConfig{
-			ChannelPartialURL: os.Getenv("CHANNEL_PARTIAL_URL"),
+			ChannelPartialURL: getEnvVar("CHANNEL_PARTIAL_URL"),
 		},
 	}, nil
+}
+
+func getEnvVar(name string) string {
+	variable := os.Getenv(name)
+	if variable == "" {
+		log.Printf("The environmental variable '%v' is not present.", name)
+	}
+	return variable
 }
