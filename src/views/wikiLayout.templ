@@ -19,8 +19,6 @@ templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, cu
 				if item.Name == currentArticle.Name {
 					elementClass += " sidebar-element-selected"
 				}
-
-				fmt.Println(renderConfig.DisableArticleRendering)
 			}}
 			if !renderConfig.DisableArticleRendering {
 				if renderConfig.ShowDebugInfo {

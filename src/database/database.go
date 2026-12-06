@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/config"
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -78,7 +79,7 @@ func createDatabase() {
 	schemaPath := filepath.Join("./database/schema.sql")
 	data, err := os.ReadFile(schemaPath)
 	if err != nil {
-		fmt.Println(err)
+		lg.Warnf("Could not read schema file: %v", err)
 		return
 	}
 
@@ -544,7 +545,7 @@ func GetRoleUserVariableByName(name string) (myTypes.RoleUserVariable, error) {
 	case int(myTypes.User):
 		roleUserVariable.Type = myTypes.User
 	default:
-		fmt.Println("Warning: Got value other than 0/1 from database in table 'markdown_role_user_variables' for field `variable_type`")
+		lg.Warn("Got value other than 0/1 from database in table 'markdown_role_user_variables' for field `variable_type`")
 		roleUserVariable.Type = myTypes.User
 	}
 
@@ -580,7 +581,7 @@ func GetAllRoleUserVariables() ([]myTypes.RoleUserVariable, error) {
 		case int(myTypes.User):
 			roleUserVariable.Type = myTypes.User
 		default:
-			fmt.Println("Warning: Got value other than 0/1 from database in table 'markdown_role_user_variables' for field `variable_type`")
+			lg.Warn("Got value other than 0/1 from database in table 'markdown_role_user_variables' for field `variable_type`")
 			roleUserVariable.Type = myTypes.User
 		}
 
