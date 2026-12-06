@@ -63,7 +63,7 @@ func GenerateHTMLFromString(sourceString string) string {
 
 	md := goldmark.New(
 		goldmark.WithExtensions(
-			&VariableExtension{},
+			&VariableExtension{mdData.markdownConfig.ChannelPartialURL},
 			&TinyTextExtension{},
 		),
 
