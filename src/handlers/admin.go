@@ -11,6 +11,7 @@ import (
 	"github.com/VOVOplay/creatorcoaster.com/src/auth"
 	"github.com/VOVOplay/creatorcoaster.com/src/config"
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 	"github.com/VOVOplay/creatorcoaster.com/src/views"
@@ -155,6 +156,12 @@ func (h *AdminHandler) HandleAPI(w http.ResponseWriter, r *http.Request) {
 		h.handleSidebarPreview(w, r)
 	case "preview-wiki-sidebar-for-category-upload":
 		h.handleSidebarPreviewForCategoryPage(w, r)
+	case "upload-wiki-category":
+		h.handleWikiCategoryUpload(w, r)
+	case "update-wiki-category":
+		h.handleWikiCategoryUpdate(w, r)
+	case "delete-wiki-category":
+		h.handleWikiCategoryDeletion(w, r)
 	// --
 	case "upload-blog":
 		h.handleBlogUpload(w, r)
@@ -776,7 +783,15 @@ func helperAssembleRawCategory(r *http.Request) myTypes.RawCategory {
 		sortOrder = 999
 	}
 
+	idString := r.FormValue("id")
+	id, err := strconv.Atoi(idString)
+	if err != nil {
+		lg.Errorf("Id not found for category %v when assembling it from its form", name)
+		id = 0
+	}
+
 	return myTypes.RawCategory{
+		Id:               id,
 		Name:             name,
 		ParentCategoryId: parentCategoryId,
 		SortOrder:        sortOrder,
@@ -825,4 +840,60 @@ func (h *AdminHandler) handleSidebarPreviewForCategoryPage(w http.ResponseWriter
 
 	component := views.Sidebar(myTypes.Article{}, categoryItems, myTypes.SidebarRenderConfig{ShowDebugInfo: true, DisableArticleLinks: true})
 	component.Render(r.Context(), w)
+}
+
+func (h *AdminHandler) handleWikiCategoryUpload(w http.ResponseWriter, r *http.Request) {
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form.", http.StatusBadRequest)
+	}
+
+	rawCategory := helperAssembleRawCategory(r)
+
+	err = database.SaveRawWikiCategory(rawCategory)
+	if err != nil {
+		fmt.Fprintf(w, "Error saving the raw category to the database %v", err)
+	}
+
+	fmt.Fprintf(w, "Successfully saved wiki category '%v'", rawCategory.Name)
+}
+
+func (h *AdminHandler) handleWikiCategoryUpdate(w http.ResponseWriter, r *http.Request) {
+	err := r.ParseForm()
+	if err != nil {
+		http.Error(w, "Failed to parse form.", http.StatusBadRequest)
+	}
+
+	rawCategory := helperAssembleRawCategory(r)
+
+	err = database.UpdateRawWikiCategory(rawCategory, rawCategory.Id)
+	if err != nil {
+		fmt.Fprintf(w, "Error updating the raw category: %v", err)
+	}
+
+	fmt.Fprintf(w, "Successfully updated wiki category '%v'", rawCategory.Name)
+}
+
+func (h *AdminHandler) handleWikiCategoryDeletion(w http.ResponseWriter, r *http.Request) {
+	idString := r.FormValue("id")
+	id, err := strconv.Atoi(idString)
+	if err != nil {
+		http.Error(w, "The ID field in the url is incorrect.", http.StatusBadRequest)
+		return
+	}
+
+	confirmed := r.URL.Query().Get("confirmed")
+	if confirmed == "yes" {
+		err := database.DeleteRawWikiCategory(id)
+		if err != nil {
+			fmt.Fprintf(w, "Could not delete category: '%v'", err)
+			return
+		}
+
+		fmt.Fprintf(w, "Deleted")
+	} else {
+		// Confirmation prompt
+		deletionURL := fmt.Sprintf("/api/admin/delete-wiki-category?id=%v&confirmed=yes", id)
+		fmt.Fprintf(w, `Are you sure? <a href="/admin/manage-categories/">No</a> | <a hx-delete="%v" hx-target="#%v" hx-swap="outerHTML">Yes</a>`, deletionURL, id)
+	}
 }

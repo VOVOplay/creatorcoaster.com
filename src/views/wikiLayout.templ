@@ -51,7 +51,7 @@ templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, cu
 					}
 
 					if renderConfig.ShowEditButton {
-						categoryButtonHTML += fmt.Sprintf(`<a href=%v>[E]</a>`, editCategoryURL)
+						categoryButtonHTML += fmt.Sprintf(`<a href=%v>[E] </a>`, editCategoryURL)
 					}
 
 					categoryButtonHTML += `<img class="chevron" src="/static/assets/chevron.svg"></button>`

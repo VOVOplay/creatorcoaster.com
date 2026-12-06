@@ -702,9 +702,9 @@ templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategor
                 heading = "Edit Category"
             }
 
-            API := "/api/admin/upload-category"
+            API := "/api/admin/upload-wiki-category"
             if !isNewArticle {
-                API = "/api/admin/update-category"
+                API = "/api/admin/update-wiki-category"
             }
 
             var previousName string
@@ -712,6 +712,7 @@ templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategor
                 previousName = requestedCategory.Name
             }
 
+            id := requestedCategory.Id
 
             // These values will be an empty string if it's a new article, therefore we can use them in the HTML even if it's a new article
             var nameValue string
@@ -735,6 +736,8 @@ templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategor
                     if !isNewArticle {
                         <input class="hidden" type="text" id="previous-name" name="previous-name" value={ previousName } required>
                     }
+
+                    <input class="hidden" type="number" id="id" name="id" value={ id } required>
 
                     <div>
                         <label for="name">Category name:</label>
