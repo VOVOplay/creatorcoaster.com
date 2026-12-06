@@ -318,6 +318,62 @@ func GetRawWikiCategoryById(id int) (myTypes.RawCategory, error) {
 	return rawCategory, nil
 }
 
+func SaveRawWikiCategory(rawCategory myTypes.RawCategory) error {
+	if isOffline() {
+		return myTypes.ErrDatabseOffline
+	}
+
+	// this converts the root category id into `nil` so that it properly works in the database as having no parent category
+	var parentCategoryId *int
+	if rawCategory.ParentCategoryId != myTypes.RootCategoryId {
+		parentCategoryId = &rawCategory.ParentCategoryId
+	}
+
+	query := "INSERT INTO wiki_categories (pretty_name, sort_order, parent_category_id) VALUES (?, ?, ?)"
+
+	_, err := db.Exec(query, rawCategory.Name, rawCategory.SortOrder, parentCategoryId)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func UpdateRawWikiCategory(newRawCategory myTypes.RawCategory, id int) error {
+	if isOffline() {
+		return myTypes.ErrDatabseOffline
+	}
+
+	// this converts the root category id into `nil` so that it properly works in the database as having no parent category
+	var parentCategoryId *int
+	if newRawCategory.ParentCategoryId != myTypes.RootCategoryId {
+		parentCategoryId = &newRawCategory.ParentCategoryId
+	}
+
+	query := "UPDATE wiki_categories SET pretty_name = ?, sort_order = ?, parent_category_id = ? WHERE id = ?"
+
+	_, err := db.Exec(query, newRawCategory.Name, newRawCategory.SortOrder, parentCategoryId, id)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func DeleteRawWikiCategory(id int) error {
+	if isOffline() {
+		return myTypes.ErrDatabseOffline
+	}
+
+	query := "DELETE FROM wiki_categories WHERE id = ?"
+	_, err := db.Exec(query, id)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
 // Saves a wiki article to the database.
 func SaveWikiArticle(wikiArticle myTypes.Article) error {
 	if isOffline() {
