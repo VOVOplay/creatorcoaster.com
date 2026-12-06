@@ -812,6 +812,7 @@ func (h *AdminHandler) handleSidebarPreviewForCategoryPage(w http.ResponseWriter
 	if isAlreadyInDatabase {
 		for i, rawCategory := range rawCategories { // find the old one and replace it with the current one
 			if rawCategory.Name == previousName {
+				currentRawCategory.Id = rawCategory.Id
 				rawCategories[i] = currentRawCategory
 				break
 			}
