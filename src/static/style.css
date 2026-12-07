@@ -824,6 +824,8 @@ footer {
     box-sizing: border-box;
     overflow-wrap: anywhere;
     word-break: break-word;
+
+    text-align: start;
 }
 
 .category-button img {
