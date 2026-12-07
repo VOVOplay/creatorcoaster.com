@@ -50,8 +50,10 @@ templ renderCurrentCategoryLevel(currentCategoryLevel []myTypes.CategoryItem, cu
 						categoryButtonHTML += fmt.Sprintf(`<span class="md-tiny-text sidebar-debug-info">[%v]</span>`, item.SortOrder)
 					}
 
-					if renderConfig.ShowEditButton {
+					if renderConfig.ShowManipulationButtons {
 						categoryButtonHTML += fmt.Sprintf(`<a href=%v>[E] </a>`, editCategoryURL)
+						categoryButtonHTML += "--"
+						categoryButtonHTML += fmt.Sprintf(`<a href="/admin/confirm-category-deletion-page?id=%v&name=%v">[D]</a>`, item.Id, item.Name)
 					}
 
 					categoryButtonHTML += `<img class="chevron" src="/static/assets/chevron.svg"></button>`

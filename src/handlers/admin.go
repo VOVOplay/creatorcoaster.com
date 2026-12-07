@@ -108,6 +108,17 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		} else {
 			component = views.EditSpecificWikiCategory(requestedCategory, rawCategories, allArticles)
 		}
+	case "confirm-category-deletion-page":
+		requestedCategoryIdString := r.URL.Query().Get("id")
+		requestedCategoryId, err := strconv.Atoi(requestedCategoryIdString)
+
+		requestedCategoryName := r.URL.Query().Get("name")
+
+		if err != nil || requestedCategoryIdString == "" || requestedCategoryName == "" {
+			component = views.NotFound()
+		} else {
+			component = views.ConfirmSidebarCategoryDeletion(requestedCategoryId, requestedCategoryName)
+		}
 	// --
 	case "upload-blog":
 		allBlogs, _ := database.GetAllBlogs()
@@ -890,7 +901,7 @@ func (h *AdminHandler) handleWikiCategoryDeletion(w http.ResponseWriter, r *http
 			return
 		}
 
-		fmt.Fprintf(w, "Deleted")
+		fmt.Fprintf(w, `Deleted, <a href="/admin/manage-categories">Go back</a>`)
 	} else {
 		// Confirmation prompt
 		deletionURL := fmt.Sprintf("/api/admin/delete-wiki-category?id=%v&confirmed=yes", id)

@@ -688,7 +688,7 @@ templ ManageWikiCategoriesView(categoryItems []myTypes.CategoryItem) {
         <a href="javascript:history.back()">Go back</a>
         <br>
         <a href="/admin/upload-category">Upload New</a>
-        @Sidebar(myTypes.Article{}, categoryItems, myTypes.SidebarRenderConfig{ShowDebugInfo: true, ShowEditButton: true, DisableArticleLinks: true, DisableArticleRendering: true})
+        @Sidebar(myTypes.Article{}, categoryItems, myTypes.SidebarRenderConfig{ShowDebugInfo: true, ShowManipulationButtons: true, DisableArticleLinks: true, DisableArticleRendering: true})
     }
 }
 
@@ -781,4 +781,22 @@ templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategor
             </div>
         </div>
     }
+}
+
+// This is a horrible hack, but hey it works, not like I'm gonna be deleting categories often
+templ ConfirmSidebarCategoryDeletion(requestedCategoryId int, requestedCategoryName string) {
+	@Layout("Confirm | Creator Coaster") {
+		<div class="full-screen-div">
+            <div class="text-div">
+                <div id="to-replace">
+                    <h1 class="md-heading">Are you sure?</h1>
+                    <p class="md-paragraph">Are you sure you want to delete the category { requestedCategoryName }</p>
+                    {{
+                        deletionAPIURL := fmt.Sprintf("/api/admin/delete-wiki-category?id=%v&confirmed=yes", requestedCategoryId)
+                    }}
+                    <a href="/admin/manage-categories">No</a> | <a hx-delete={ deletionAPIURL } hx-target="#to-replace" hx-swap="outerHTML">Yes</a>
+                </div>
+            </div>
+        </div>
+	}
 }

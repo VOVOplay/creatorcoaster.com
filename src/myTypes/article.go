@@ -79,7 +79,7 @@ func (c *Category) GetName() string {
 // When everything is false, that's the default state for the public
 type SidebarRenderConfig struct {
 	ShowDebugInfo           bool
-	ShowEditButton          bool
+	ShowManipulationButtons bool
 	DisableArticleLinks     bool
 	DisableArticleRendering bool
 }
