@@ -6,7 +6,7 @@ Why even make a website? Most discord servers definitely don't have one.
 
 At some point, me and a few other staff members realized how horribly decentralized all of the information about Creator Coaster was. We kind of solved this for the staff team with a knowledgebase forum channel in discord, but for everyone else, I wanted a better solution.
 
-The idea was for a website where all of the information could be stored, and have a system integrated with the bot for sharing that information. For example, parts of the wiki articles could be marked as a "variable" the bot would have access to. This would allow us to have messages in discord that would contain some of the information (e. g. shorter version of an article) directly from the wiki. And vice-versa, we could use discord channels or users in the articles directly to make sure they never get outdated.
+The idea was for a website where all of the information could be stored, and have a system integrated with the bot for sharing that information. For example, parts of the wiki articles could be marked as an "article section" the bot would have access to. This would allow us to have messages in discord that would contain some of the information (e. g. shorter version of an article) directly from the wiki. And vice-versa, we could use discord channels or users in the articles directly to make sure they never get outdated.
 
 ## Ideology
 From the start, I wanted to make a **simple** website, more reminiscent of the older web. That's why it might look a little boring to some people, but I think it strikes a good balance between pretty and usable. When it comes to the design, I essentially stole most of the colors and fonts from websites I thought looked good, I seriously suck at doing this from scratch, so this approach really helped it look good.
@@ -14,20 +14,20 @@ From the start, I wanted to make a **simple** website, more reminiscent of the o
 ## Technologies
 - `Go`: The main language used on the backend for, well, everything
 - `Templ`: A Go templating library/framework. This lets me easily build dynamic HTML pages with Go-like syntax
-- `HTMX`: Some parts of this website use HTMX, this is mostly to avoid unnecessary JavaScript
-- `HTML` + `CSS` + `JavaScript`: The only notable thing to mention here is that I only use JavaScript for tiny client-side interactive elements, not for communicating with the backend.
+- `HTMX`: All communication between the frontend and the backend is done with HTMX. This is mainly used in the admin panel.
+- `HTML` + `CSS` + `JavaScript`: The only notable thing to mention here is that I only use JavaScript for client-side interactive elements, not for communicating with the backend.
 
 ## How I came to choose those technologies
-Coming into this, I knew I wanted to avoid JavaScript wherever possible. I am truly a JS hater. Thankfully for me, there are many JavaScript-less ways to build a website. I went with Go for the backend because I wanted to learn a new language and because `@eulmdev` has a lot of experience in Go, so he convinced me it's the best option.
+Coming into this, I knew I wanted to avoid JavaScript wherever possible. I am kinda a JS hater. Thankfully for me, there are many JavaScript-less ways to build a website. I went with Go for the backend because I wanted to learn a new language and because `@eulmdev` has a lot of experience in Go, so he convinced me it's the best option.
 
-I chose Templ because it just seemed like a much nicer way to make templates in Go than the standard template package. I really love how Templ (almost) fully supports normal Go syntax, for example making multiple divs can be as simple as:
+I chose Templ because it just seemed like a nice way to create templates. For example creating multiple divs is as simple as:
 ```
 for i := range 5 {
     <div>{ i }</div>
 }
 ```
 
-As for HTMX, that was an obvious choice for letting me avoid more JavaScript. So far the user-facing part of the website doesn't use HTMX for much more than preloading pages, but even just that was really easy to implement with HTMX.
+As for HTMX, that was an obvious choice for letting me avoid more JavaScript. The user-facing part of the website doesn't use much HTMX (because apart from page requests, it doesn't need to communicate with the backend), but the administrator part of the website is fully made with HTMX.
 
 ## Open-Source
 Why is this website even open-source? I mean the bot isn't right?
