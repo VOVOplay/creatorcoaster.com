@@ -19,7 +19,7 @@ import (
 	"gopkg.in/natefinch/lumberjack.v2"
 )
 
-func SetupLogging(loggingConfig config.LoggingConfig) {
+func SetupLogging(loggingConfig config.LoggingConfig, isProduction bool) {
 	fileLogger := &lumberjack.Logger{
 		Filename:   loggingConfig.LogDirectory + "website.log",
 		MaxSize:    1,
@@ -29,7 +29,13 @@ func SetupLogging(loggingConfig config.LoggingConfig) {
 
 	discordLogger := newDiscordLogger(loggingConfig.DiscordLoggingWebhookURL)
 
-	multiWriter := io.MultiWriter(os.Stdout, fileLogger, discordLogger)
+	var multiWriter io.Writer
+	if isProduction {
+		multiWriter = io.MultiWriter(os.Stdout, fileLogger, discordLogger)
+	} else {
+		multiWriter = io.MultiWriter(os.Stdout, fileLogger)
+	}
+
 	slog.SetDefault(slog.New(newFormattedHandler(multiWriter, &slog.HandlerOptions{})))
 }
 

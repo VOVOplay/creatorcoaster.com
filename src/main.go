@@ -19,7 +19,7 @@ func main() {
 		log.Fatal("Could not load .env file.")
 	}
 
-	lg.SetupLogging(config.LoggingConfig)
+	lg.SetupLogging(config.LoggingConfig, config.IsProduction)
 
 	db_err := database.Init(config)
 	if db_err != nil {
