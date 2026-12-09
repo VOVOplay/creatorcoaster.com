@@ -2,6 +2,9 @@ package markdown
 
 import (
 	"bytes"
+	"fmt"
+	"os"
+	"path/filepath"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/config"
 	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
@@ -100,4 +103,17 @@ func GenerateHTMLFromString(sourceString string) string {
 	html := policy.Sanitize(buf.String())
 
 	return html
+}
+
+// Loads the contents of a static markdown file in /config/static-markdown-content
+func LoadStaticMarkdownFile(fileName string) string {
+	filePath := filepath.Join(fmt.Sprintf("%v%v", mdData.markdownConfig.StaticMDContentDirectory, fileName))
+	data, err := os.ReadFile(filePath)
+	if err != nil {
+		lg.Warnf("Could not load static markdown file: %v", fileName)
+		return "Could not load markdown file."
+	}
+	data_str := string(data)
+
+	return data_str
 }

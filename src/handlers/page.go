@@ -30,7 +30,7 @@ func (handler *PageHandler) HandleNotFound(w http.ResponseWriter, r *http.Reques
 }
 
 func (h *PageHandler) HandleAbout(w http.ResponseWriter, r *http.Request) {
-	aboutUsText := markdown.GenerateHTMLFromString(database.LoadStaticMarkdownFile("about_us.md"))
+	aboutUsText := markdown.GenerateHTMLFromString(markdown.LoadStaticMarkdownFile("about_us.md"))
 
 	staffList, err := database.GetStaffMemberList()
 	databaseOkay := true
@@ -48,7 +48,7 @@ func (h *PageHandler) HandleAbout(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *PageHandler) HandleAboutWebsite(w http.ResponseWriter, r *http.Request) {
-	text := markdown.GenerateHTMLFromString(database.LoadStaticMarkdownFile("about_website.md"))
+	text := markdown.GenerateHTMLFromString(markdown.LoadStaticMarkdownFile("about_website.md"))
 
 	w.Header().Set("Cache-Control", "public, max-age=60")
 
@@ -57,7 +57,7 @@ func (h *PageHandler) HandleAboutWebsite(w http.ResponseWriter, r *http.Request)
 }
 
 func (h *PageHandler) HandlePrivacy(w http.ResponseWriter, r *http.Request) {
-	text := markdown.GenerateHTMLFromString(database.LoadStaticMarkdownFile("privacy.md"))
+	text := markdown.GenerateHTMLFromString(markdown.LoadStaticMarkdownFile("privacy.md"))
 
 	w.Header().Set("Cache-Control", "public, max-age=60")
 
@@ -66,7 +66,7 @@ func (h *PageHandler) HandlePrivacy(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *PageHandler) HandleResources(w http.ResponseWriter, r *http.Request) {
-	text := markdown.GenerateHTMLFromString(database.LoadStaticMarkdownFile("resources.md"))
+	text := markdown.GenerateHTMLFromString(markdown.LoadStaticMarkdownFile("resources.md"))
 
 	w.Header().Set("Cache-Control", "public, max-age=60")
 

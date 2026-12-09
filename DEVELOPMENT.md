@@ -46,11 +46,14 @@ DISCORD_LOGIN_URL="" # The url for logging in, can be generated at "OAuth2 URL G
 COOKIE_SECRET="" # A randomly generated string for generating cookie hashes
 
 DISCORD_LOGGING_WEBHOOK_URL="" # The webhook URL for sending logs to
-LOG_DIRECTORY="" # The directory path for where to save log files
 
 WIKI_FIRST_ARTICLE_NAME="" # The name of the first (default) wiki article that should open when loading the wiki page. If an article with this name doesn't exist in the database, the wiki doesn't load.
 
-CHANNEL_PARTIAL_URL="https://discord.com/channels/<YOUR_DISCORD_GUILD_ID>/" # The part of a channel URL before the actual channel ID. Used in generating channel variables for HTML.
+CHANNEL_PARTIAL_URL="https://discord.com/channels/<YOUR_DISCORD_GUILD_ID>/" # The part of a channel URL before the actual channel ID. Used in generating channel variables for HTML
+
+LOG_DIRECTORY="" # The directory path for where to save log files.
+STATIC_MD_CONTENT_DIRECTORY="" # The directory for static markdown files (Resources, About This Website...)
+STATIC_FILES_DIRECTORY="" # The directory of statically served files (JS, CSS, fonts...)
 
 IS_PRODUCTION=0 # or 1 if it is production
 

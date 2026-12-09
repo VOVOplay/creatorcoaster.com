@@ -52,7 +52,7 @@ func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	router := http.NewServeMux()
 
 	// Static
-	fileServer := http.FileServer(http.Dir("static"))
+	fileServer := http.FileServerFS(os.DirFS(config.StaticFilesDirectory))
 	router.Handle("GET /static/", http.StripPrefix("/static/", fileServer))
 
 	pageHandler := handlers.NewPageHandler()

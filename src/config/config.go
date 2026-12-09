@@ -11,12 +11,13 @@ import (
 // The main configuration from enviromental variables.
 // Also includes the database configuration.
 type Config struct {
-	Port           string // The port which the program should be served on
-	IsProduction   bool   // Is this prod?
-	DatabaseConfig DatabaseConfig
-	LoggingConfig  LoggingConfig
-	WikiConfig     WikiConfig
-	MarkdownConfig MarkdownConfig
+	Port                 string // The port which the program should be served on
+	IsProduction         bool   // Is this prod?
+	StaticFilesDirectory string
+	DatabaseConfig       DatabaseConfig
+	LoggingConfig        LoggingConfig
+	WikiConfig           WikiConfig
+	MarkdownConfig       MarkdownConfig
 }
 
 // The configuration used to connect to the database
@@ -37,13 +38,14 @@ type WikiConfig struct {
 }
 
 type MarkdownConfig struct {
-	ChannelPartialURL string
+	ChannelPartialURL        string
+	StaticMDContentDirectory string
 }
 
 // Gets all of the config from enviromental variables.
 // This includes the database configuration as well.
 func GetConfig() (Config, error) {
-	err := godotenv.Load("./config/.env")
+	err := godotenv.Load(".env")
 	if err != nil {
 		return Config{}, err
 	}
@@ -58,8 +60,9 @@ func GetConfig() (Config, error) {
 	}
 
 	return Config{
-		Port:         getEnvVar("INTERNAL_PORT"),
-		IsProduction: isProduction,
+		Port:                 getEnvVar("INTERNAL_PORT"),
+		IsProduction:         isProduction,
+		StaticFilesDirectory: getEnvVar("STATIC_FILES_DIRECTORY"),
 		DatabaseConfig: DatabaseConfig{
 			User:     getEnvVar("DB_USER"),
 			Address:  getEnvVar("DB_ADDRESS"),
@@ -74,7 +77,8 @@ func GetConfig() (Config, error) {
 			FirstArticleName: getEnvVar("WIKI_FIRST_ARTICLE_NAME"),
 		},
 		MarkdownConfig: MarkdownConfig{
-			ChannelPartialURL: getEnvVar("CHANNEL_PARTIAL_URL"),
+			ChannelPartialURL:        getEnvVar("CHANNEL_PARTIAL_URL"),
+			StaticMDContentDirectory: getEnvVar("STATIC_MD_CONTENT_DIRECTORY"),
 		},
 	}, nil
 }

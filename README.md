@@ -19,8 +19,6 @@ A multi-purpose website for Creator Coaster built with Go, Templ and HTMX.
 src
 ├── auth                            # Auth/Discord Login Logic
 ├── config                          # Configuration
-│   ├── static-markdown-content     # Some static text used throughout the website
-│   └── .env                        # Enviromental variables, look in DEVELOPMENT.md for more info
 ├── database                        # All interactions with the database
 ├── handlers                        # The handlers for requests
 ├── logging                         # Formatted logging that also sends logs to discord
@@ -31,6 +29,8 @@ src
 │   ├── script.js                   # All the javascript
 │   └── style.css                   # All of the styling
 └── views                           # All of the templ templates
+├── .env # Enviromental variables, look in DEVELOPMENT.md for more info
+└── main.go # Entry-point
 ```
 
 ### Development:

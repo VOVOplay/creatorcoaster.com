@@ -4,9 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"os"
-	"path/filepath"
-	"strings"
 	"time"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/config"
@@ -42,10 +39,6 @@ func Init(config config.Config) error {
 	db.SetMaxIdleConns(25)
 	db.SetConnMaxLifetime(5 * time.Minute)
 
-	if !config.IsProduction {
-		createDatabase()
-	}
-
 	return nil
 }
 
@@ -69,28 +62,6 @@ func isOffline() bool {
 	} else {
 		return true
 	}
-}
-
-func createDatabase() {
-	if isOffline() {
-		return
-	}
-
-	schemaPath := filepath.Join("./database/schema.sql")
-	data, err := os.ReadFile(schemaPath)
-	if err != nil {
-		lg.Warnf("Could not read schema file: %v", err)
-		return
-	}
-
-	dataString := string(data)
-
-	queries := strings.Split(dataString, ";")
-
-	for _, query := range queries {
-		db.Exec(query)
-	}
-
 }
 
 // Gets the staff member list from the table 'staff_list'
