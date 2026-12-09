@@ -20,17 +20,17 @@ templ generate -watch -cmd="go run ." --open-browser=false
 wgo -file=.css templ generate --notify-proxy
 ```
 
-3) This project uses MariaDB, but you can also use MySQL with no issues. The provided `docker-compose.yml` is the configuration I use for the database.
-The database schema is tightly coupled to our discord bot. I recommend you to remake that part to fit your needs.
+3) This project uses MariaDB, but you can also use MySQL with no issues. The provided `docker-compose.yml` an example configuration for a staging database
+The database schema is tightly coupled to our discord bot. I recommend you to remake that part to fit your needs, if you're interested in ours, it's in /migrations/
 ```bash
-sudo docker compose --env-file ./src/config/.env up
+sudo docker compose --env-file ./src/.env up
 ```
 Running SQL statements directly:
 ```
-sudo docker compose --env-file ./src/config/.env exec mariadb mariadb -u root -p
+sudo docker compose --env-file ./src/.env exec mariadb mariadb -u root -p
 ```
 
-4) `.env`: The `.env` file is in `./src/config/.env`. It looks like this:
+4) `.env`: The `.env` must be in `./src/.env`. It looks like this:
 ```
 INTERNAL_PORT=:3000 # The port used for this web-server
 
@@ -59,10 +59,39 @@ IS_PRODUCTION=0 # or 1 if it is production
 
 DB_DOCKER_PORT=WHATEVER:3306 # The valid docker-compose syntax for ports. The part before : is the port used to access it, and the part after is the internal port the database uses.
 ```
+On the server, the .env file must be right next to the running binary
 
 ## Compiling the code:
 ```
 # In the root dir:
 GOOS=linux GOARCH=amd64 go build -o creatorcoaster ./src
 ```
-On the server, `/config` and `/static` directories go next to the binary
+
+## Example .env:
+```
+DB_NAME=your_database
+DB_PASSWORD=your_password
+DB_USER=your_user
+
+DB_DOCKER_PORT=3306:3306
+DB_ADDRESS=127.0.0.1:3306
+
+INTERNAL_PORT=:3000
+
+DISCORD_CLIENT_ID=your_discord_client_id
+DISCORD_CLIENT_SECRET=your_discord_client_secret
+REDIRECT_URL=http://127.0.0.1:3000/auth/discord/callback
+COOKIE_SECRET=random_string
+
+DISCORD_LOGIN_URL=your_oauth_url
+DISCORD_LOGGING_WEBHOOK_URL=your_webhook
+
+WIKI_FIRST_ARTICLE_NAME=introduction
+CHANNEL_PARTIAL_URL=https://discord.com/channels/your_guild_id/
+
+LOG_DIRECTORY=./logs/
+STATIC_MD_CONTENT_DIRECTORY=./static-md-content/
+STATIC_FILES_DIRECTORY=./static/
+
+IS_PRODUCTION=1
+```
