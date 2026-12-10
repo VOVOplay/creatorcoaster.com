@@ -8,6 +8,7 @@ import (
 
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
+	"github.com/VOVOplay/creatorcoaster.com/src/utils"
 	"github.com/VOVOplay/creatorcoaster.com/src/views"
 )
 
@@ -37,6 +38,9 @@ func (h *BlogHandler) HandleSpecificBlog(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
+	newPFPLink := utils.ChangeDiscordPFPResolution(requestedBlog.Info.AuthorPFPLink, 64)
+	requestedBlog.Info.AuthorPFPLink = newPFPLink
+
 	component := views.SpecificBlogView(requestedBlog)
 	component.Render(r.Context(), w)
 }
@@ -48,6 +52,11 @@ func (h *BlogHandler) HandleBlogLandingPage(w http.ResponseWriter, r *http.Reque
 	databaseOkay := true
 	if err != nil {
 		databaseOkay = false
+	}
+
+	for i := range allBlogs {
+		newPFPLink := utils.ChangeDiscordPFPResolution(allBlogs[i].Info.AuthorPFPLink, 128)
+		allBlogs[i].Info.AuthorPFPLink = newPFPLink
 	}
 
 	component := views.BlogLandingPage(allBlogs, databaseOkay)

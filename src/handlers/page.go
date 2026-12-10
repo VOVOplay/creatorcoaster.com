@@ -6,6 +6,7 @@ import (
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
+	"github.com/VOVOplay/creatorcoaster.com/src/utils"
 	"github.com/VOVOplay/creatorcoaster.com/src/views"
 )
 
@@ -36,6 +37,11 @@ func (h *PageHandler) HandleAbout(w http.ResponseWriter, r *http.Request) {
 	databaseOkay := true
 	if err != nil {
 		databaseOkay = false
+	}
+
+	for i := range staffList {
+		newPFPLink := utils.ChangeDiscordPFPResolution(staffList[i].ProfilePictureLink, 256)
+		staffList[i].ProfilePictureLink = newPFPLink
 	}
 
 	sortedStaffList := sortStaffList(staffList)
