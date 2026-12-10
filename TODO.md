@@ -5,6 +5,4 @@ Legend:
 
 ## TODO
 ➖ Designing and coding the landing page
-
-Random things I noticed:
-- Maybe the buttons in the navbar could have bigger text
+❌ Add failover no-pfp icon when fetching a pfp fails

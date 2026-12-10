@@ -213,6 +213,12 @@ nav a:not(:first-child):hover {
     background-color: var(--navbar-link-hover-color);
 }
 
+nav a:not(:first-child) {
+    font-size: large;
+    font-weight: 700;
+    font-family: "JetBrains Mono", monospace;
+}
+
 nav a img {
     height: 55px;
     padding: 5px;
@@ -464,7 +470,7 @@ footer {
 /* Note: These are used outside of the generated md articles/blogs, but I'll keep the names with a md- prefix */
 .text-div {
     width: 90%;
-    max-width: 1000px;
+    max-width: 1200px;
 
     overflow-wrap: anywhere;
     word-break: break-word;
