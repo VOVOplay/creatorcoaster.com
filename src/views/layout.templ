@@ -6,6 +6,13 @@ templ Layout(title string) {
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+			<meta property="og:title" content={ title }/>
+			<meta property="og:description" content="temp"/>
+			<meta property="og:image" content="https://images.creatorcoaster.com/cc-logo-circle.png"/>
+			<meta property="og:url" content="https://cc.vovoplay.dev/"/>
+			<meta property="og:type" content="website"/>
+
 			<title>{ title }</title>
 			<link rel="icon" type="image/png" href="https://images.creatorcoaster.com/cc-logo-circle.png">
 
@@ -14,6 +21,11 @@ templ Layout(title string) {
 
 			<script src="/static/script.js"></script>
 			<link rel="stylesheet" href="/static/style.css">
+			<link
+				rel="discord:component-embed"
+				type="application/json"
+				href="https://cc.vovoplay.dev/static/embed.json"
+			>
 		</head>
 		<body hx-boost:inherited="true">
 		<nav class="select-disable">
