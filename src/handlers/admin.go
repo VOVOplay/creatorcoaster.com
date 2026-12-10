@@ -372,11 +372,11 @@ func (h *AdminHandler) helperFigureOutReadTime(markdownSource string) string {
 	readTimeMinutes := wordCount / 200
 
 	if readTimeMinutes < 1 {
-		return "<1 minute"
+		return "<1 min read"
 	} else if readTimeMinutes == 1 {
-		return "1 minute"
+		return "1 min read"
 	} else {
-		return fmt.Sprintf("%v minutes", readTimeMinutes)
+		return fmt.Sprintf("%v min read", readTimeMinutes)
 	}
 }
 
