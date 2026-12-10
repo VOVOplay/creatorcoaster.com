@@ -64,7 +64,7 @@ On the server, the .env file must be right next to the running binary
 ## Compiling the code:
 ```
 # In the root dir:
-GOOS=linux GOARCH=amd64 go build -o creatorcoaster ./src
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o cc_website_bin ./src
 ```
 
 ## Example .env:
