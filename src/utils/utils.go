@@ -26,7 +26,7 @@ func ChangeDiscordPFPResolution(URLString string, targetResolution int) string {
 func VerifyDiscordProfilePicture(URL string) string {
 	response, _ := http.Get(URL)
 	if response.StatusCode >= 300 || response.StatusCode < 200 {
-		return "/static/assets/unknown_profile_picture.png"
+		return "/static/assets/sad-cc-grayscale.png"
 	}
 	return URL
 }

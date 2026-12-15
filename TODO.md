@@ -5,4 +5,4 @@ Legend:
 
 ## TODO
 ➖ Designing and coding the landing page
-❌ Add a failover icon to /static/assets/unknown_profile_picture.png
+❌ Add a grayscale cc sad logo (/static/assets/sad-cc-grayscale.png)
