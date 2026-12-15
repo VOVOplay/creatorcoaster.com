@@ -5,4 +5,4 @@ Legend:
 
 ## TODO
 ➖ Designing and coding the landing page
-❌ Add failover no-pfp icon when fetching a pfp fails
+❌ Add a failover icon to /static/assets/unknown_profile_picture.png

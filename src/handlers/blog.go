@@ -39,6 +39,7 @@ func (h *BlogHandler) HandleSpecificBlog(w http.ResponseWriter, r *http.Request)
 	}
 
 	newPFPLink := utils.ChangeDiscordPFPResolution(requestedBlog.Info.AuthorPFPLink, 64)
+	newPFPLink = utils.VerifyDiscordProfilePicture(newPFPLink)
 	requestedBlog.Info.AuthorPFPLink = newPFPLink
 
 	component := views.SpecificBlogView(requestedBlog)
@@ -56,6 +57,7 @@ func (h *BlogHandler) HandleBlogLandingPage(w http.ResponseWriter, r *http.Reque
 
 	for i := range allBlogs {
 		newPFPLink := utils.ChangeDiscordPFPResolution(allBlogs[i].Info.AuthorPFPLink, 128)
+		newPFPLink = utils.VerifyDiscordProfilePicture(newPFPLink)
 		allBlogs[i].Info.AuthorPFPLink = newPFPLink
 	}
 
