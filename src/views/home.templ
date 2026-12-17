@@ -1,6 +1,7 @@
 package views
 
 import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
+import "fmt"
 
 templ Home(latestBlog myTypes.Article, databaseOkay bool) {
     @Layout("Creator Coaster") {
@@ -21,7 +22,8 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
             // straight up don't show any of this if the database isn't online
             if databaseOkay {
                 <h3 class="md-heading">Latest blog</h3>
-                <a href="/blog" class="latest-blog-link">
+                {{ latestBlogURL := fmt.Sprintf("/blog/%v", latestBlog.Name) }}
+                <a href={ latestBlogURL } class="latest-blog-link">
                     <div class="blog-card">
                         <div class="top-section">
                             <span class="blog-card-heading">{ latestBlog.PrettyName }</span>
