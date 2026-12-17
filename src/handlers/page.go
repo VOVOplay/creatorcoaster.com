@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
@@ -21,7 +22,15 @@ func (h *PageHandler) HandleHome(w http.ResponseWriter, r *http.Request) {
 	// for caching
 	w.Header().Set("Cache-Control", "public, max-age=60")
 
-	component := views.Home()
+	latestBlog, err := database.GetLatestBlog(markdown.GenerateHTMLFromString)
+
+	databaseOkay := true
+	if err != nil {
+		fmt.Println(err)
+		databaseOkay = false
+	}
+
+	component := views.Home(latestBlog, databaseOkay)
 	component.Render(r.Context(), w)
 }
 

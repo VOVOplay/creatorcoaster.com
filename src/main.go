@@ -42,7 +42,7 @@ func main() {
 	lg.Infof("Server starting on port %v", config.Port)
 	err = http.ListenAndServe(config.Port, router)
 	if err != nil {
-		lg.Errorf("Server crashed: %d", err)
+		lg.Errorf("Server crashed: %v", err)
 		database.Close()
 		os.Exit(1)
 	}

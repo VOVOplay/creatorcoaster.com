@@ -141,7 +141,30 @@ func GetBlogByName(name string, renderer func(string) string) (myTypes.Article, 
 
 	err := db.QueryRow(query, name).Scan(&blog.Name, &blog.PrettyName, &blog.MarkdownSource, &blog.Info.Date, &blog.Info.Author, &blog.Info.AuthorPFPLink, &blog.Info.ReadTime)
 	if err != nil {
-		return myTypes.Article{}, myTypes.ErrArticleNotFound
+		return myTypes.Article{}, err
+	}
+
+	HTML := renderer(blog.MarkdownSource)
+	blog.HTML = HTML
+
+	blog.Type = myTypes.BlogArticle
+
+	return blog, nil
+}
+
+func GetLatestBlog(renderer func(string) string) (myTypes.Article, error) {
+	if isOffline() {
+		return myTypes.Article{}, myTypes.ErrDatabseOffline
+	}
+
+	query := "SELECT name, pretty_name, md_source, date, author, author_pfp_link, read_time FROM blog_posts ORDER BY date DESC LIMIT 0, 1"
+
+	var blog myTypes.Article
+
+	err := db.QueryRow(query).Scan(&blog.Name, &blog.PrettyName, &blog.MarkdownSource, &blog.Info.Date, &blog.Info.Author, &blog.Info.AuthorPFPLink, &blog.Info.ReadTime)
+	if err != nil {
+		fmt.Println(err)
+		return myTypes.Article{}, err
 	}
 
 	HTML := renderer(blog.MarkdownSource)

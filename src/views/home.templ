@@ -1,8 +1,12 @@
 package views
 
-templ Home() {
+import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
+
+templ Home(latestBlog myTypes.Article, databaseOkay bool) {
     @Layout("Creator Coaster") {
         <div class="home">
+            <h1>THIS IS ABSOLUTELY NOT EVEN CLOSE TO THE FINAL DESIGN, DONT TELL ME HOW SHIT IT LOOKS RIGHT NOW ❤️</h1>
+
             <div class="section">
                 <img class="section-image main left" src="https://images.creatorcoaster.com/cc-animated-logo-circle.gif">
                 <div class="text">
@@ -11,14 +15,49 @@ templ Home() {
                     <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join-button">Join</button></a>
                 </div>
             </div>
+
             <hr>
+
+            // straight up don't show any of this if the database isn't online
+            if databaseOkay {
+                <h3 class="md-heading">Latest blog</h3>
+                <a href="/blog" class="latest-blog-link">
+                    <div class="blog-card">
+                        <div class="top-section">
+                            <span class="blog-card-heading">{ latestBlog.PrettyName }</span>
+                            <div class="author-section"><img src={ latestBlog.Info.AuthorPFPLink }>{ latestBlog.Info.Author }</div>
+                        </div>
+                        <div class="bottom-section">
+                            <div class="date"><img src="/static/assets/calendar.svg">{ formatUnixTime(latestBlog.Info.Date) }</div>
+                            <div class="vertical-separator"></div>
+                            <div class="read-time"><img src="/static/assets/clock.svg">{ latestBlog.Info.ReadTime }</div>
+                        </div>
+                    </div>
+                </a>
+                <a href="/blog"><button>More Blog Posts</button></a>
+                <hr>
+            }
+            
             <div class="section">
                 <div class="text">
                     <h1 class="section-heading">Wiki</h1>
                     <p>text about cc and stuff idk idk idk lorem ipsum or something idk</p>
-                    <button>Hey</button>
+                    <button>Read Wiki</button>
                 </div>
                 <img class="section-image image right" src="https://cdn-icons-png.flaticon.com/512/1178/1178485.png">
+            </div>
+
+            <hr>
+
+            <div class="section">
+                
+                <div class="text">
+                    <h1 class="section-heading">Packs</h1>
+                    <p>We have backs and shit as well</p>
+                    <button>Pack one</button>
+                    ... more ...
+                </div>
+                <img class="section-image image left" src="https://cdn-icons-png.flaticon.com/512/6614/6614906.png">
             </div>
         </div>
     }
