@@ -48,3 +48,16 @@ templ BlogLandingPage(allBlogs []myTypes.Article, databaseOkay bool) {
         </div>
     }
 }
+
+templ SpecificBlogView(blog myTypes.Article) {
+    @Layout(fmt.Sprintf("%v | Creator Coaster", blog.PrettyName)) {
+        <div class="free-area-for-text">
+            <div class="text-div">
+                @GenericArticle(blog)
+                <div class="button-holder">
+                    <a href="/blog/"><button>More Blog Posts</button></a>
+                </div> 
+            </div>
+        </div>
+    }
+}
