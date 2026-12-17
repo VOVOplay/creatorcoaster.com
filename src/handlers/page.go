@@ -50,7 +50,6 @@ func (h *PageHandler) HandleAbout(w http.ResponseWriter, r *http.Request) {
 
 	for i := range staffList {
 		newPFPLink := utils.ChangeDiscordPFPResolution(staffList[i].ProfilePictureLink, 256)
-		newPFPLink = utils.VerifyDiscordProfilePicture(newPFPLink)
 		staffList[i].ProfilePictureLink = newPFPLink
 	}
 

@@ -17,7 +17,7 @@ templ AboutUs(aboutUsText string, staffList []myTypes.StaffMember, databaseOkay 
                 <div id="team-member-cards-container">
                     for _, staffMember := range staffList {
                         <div class="team-member-card">
-                            <img src={ staffMember.ProfilePictureLink }>
+                            <img src={ staffMember.ProfilePictureLink } onerror="if (this.src !== '/static/assets/sad-cc-grayscale.png') this.src = '/static/assets/sad-cc-grayscale.png'">
                             <span class="username">{ staffMember.Username }</span>
                             <span class="role"> { staffMember.PositionPrettyName } </span>
                         </div>
