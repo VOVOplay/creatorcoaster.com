@@ -59,6 +59,7 @@ func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	wikiHandler := handlers.NewWikiHandler(config.WikiConfig)
 	blogHandler := handlers.NewBlogHandler()
 	adminHandler := handlers.NewAdminHandler(config, auth)
+	discordEmbedHandler := handlers.NewDiscordEmbedHandler()
 
 	router.HandleFunc("GET /", pageHandler.HandleHome)
 	router.HandleFunc("GET /about/", pageHandler.HandleAbout)
@@ -81,6 +82,8 @@ func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	router.HandleFunc("GET /api/admin/{specificCommand}", adminHandler.HandleAPI)
 	router.HandleFunc("POST /api/admin/{specificCommand}/", adminHandler.HandleAPI)
 	router.HandleFunc("DELETE /api/admin/{specificCommand}/", adminHandler.HandleAPI)
+
+	router.HandleFunc("GET /api/embed/{page}", discordEmbedHandler.HandleDiscordEmbed)
 
 	return router
 }
