@@ -1,6 +1,13 @@
 package views
 
-templ Layout(title string) {
+import "os"
+import "fmt"
+
+templ Layout(title string, url string) {
+	{{
+		domain := os.Getenv("DOMAIN")
+		embedURL := fmt.Sprintf("%vapi/embed%v", domain, url)
+	}}
 	<!DOCTYPE html>
 	<html lang="en">
 		<head>
@@ -10,7 +17,7 @@ templ Layout(title string) {
 			<meta property="og:title" content={ title }/>
 			<meta property="og:description" content="temp"/>
 			<meta property="og:image" content="https://images.creatorcoaster.com/cc-logo-circle.png"/>
-			<meta property="og:url" content="https://cc.vovoplay.dev/"/>
+			<meta property="og:url" content={ domain }/>
 			<meta property="og:type" content="website"/>
 
 			<title>{ title }</title>
@@ -24,7 +31,7 @@ templ Layout(title string) {
 			<link
 				rel="discord:component-embed"
 				type="application/json"
-				href="https://cc.vovoplay.dev/static/embed.json"
+				href={ embedURL }
 			>
 		</head>
 		<body hx-boost:inherited="true">

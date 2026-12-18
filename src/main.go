@@ -83,7 +83,7 @@ func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	router.HandleFunc("POST /api/admin/{specificCommand}/", adminHandler.HandleAPI)
 	router.HandleFunc("DELETE /api/admin/{specificCommand}/", adminHandler.HandleAPI)
 
-	router.HandleFunc("GET /api/embed/{page}", discordEmbedHandler.HandleDiscordEmbed)
+	router.HandleFunc("GET /api/embed/{page...}", discordEmbedHandler.HandleDiscordEmbed)
 
 	return router
 }

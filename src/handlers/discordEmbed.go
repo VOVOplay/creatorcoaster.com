@@ -3,6 +3,10 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
+	"net/url"
+	"strings"
+
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 )
 
 const (
@@ -32,27 +36,95 @@ func NewDiscordEmbedHandler() *DiscordEmbedHandler {
 	return &DiscordEmbedHandler{}
 }
 
+// parses the /api/embed url to the original one (so for example / or /wiki/article)
+func getOriginalPageURL(r *http.Request) *url.URL {
+	url := *r.URL
+
+	url.Path = strings.TrimPrefix(r.URL.Path, "/api/embed")
+	if url.Path == "" {
+		url.Path = "/"
+	}
+
+	url.RawPath = ""
+
+	return &url
+}
+
 func (h *DiscordEmbedHandler) HandleDiscordEmbed(w http.ResponseWriter, r *http.Request) {
-	whosJason := newEmbed(
-		newSection(
-			newText("Hello"),
-			newAccessory(newMedia("https://images.creatorcoaster.com/cc-animated-logo-circle.gif")),
-		),
-		newSeparator(separatorSpacingLarge),
-		newActionRow(
-			newButton("https://cc.vovoplay.dev/", "Website", emoji{Name: "🫃"}),
-			newButton("https://cc.vovoplay.dev/wiki", "Wiki", emoji{Name: "hello", ID: "15185"}),
-			newButton("https://cc.vovoplay.dev/blog", "Blog", emoji{Name: "oi", ID: "5151", Animated: true}),
-		),
+	originalURL := getOriginalPageURL(r)
+
+	URLParts := strings.Split(strings.Trim(originalURL.Path, "/"), "/")
+
+	switch URLParts[0] {
+	case "wiki":
+		h.WikiEmbed(w, r, URLParts)
+	case "blog":
+		h.BlogEmbed(w, r, URLParts)
+	case "about":
+		h.AboutEmbed(w, r)
+	default:
+		h.GenericEmbed(w, r)
+	}
+}
+
+func (h *DiscordEmbedHandler) GenericEmbed(w http.ResponseWriter, r *http.Request) {
+	jason := newEmbed(
+		newText("This is temporary - Generic"),
 	)
 
-	encodedJSON, err := json.Marshal(whosJason)
+	encodedJason, err := json.Marshal(jason)
 	if err != nil {
+		lg.Errorf("Failed to marshal JSON for generic embed: %v", err)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(encodedJSON)
+	w.Write(encodedJason)
+}
+
+func (h *DiscordEmbedHandler) WikiEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) {
+	jason := newEmbed(
+		newText("This is temporary - Wiki"),
+	)
+
+	encodedJason, err := json.Marshal(jason)
+	if err != nil {
+		lg.Errorf("Failed to marshal JSON for wiki embed: %v", err)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(encodedJason)
+}
+
+func (h *DiscordEmbedHandler) BlogEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) {
+	jason := newEmbed(
+		newText("This is temporary - Blog"),
+	)
+
+	encodedJason, err := json.Marshal(jason)
+	if err != nil {
+		lg.Errorf("Failed to marshal JSON for blog embed: %v", err)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(encodedJason)
+}
+
+func (h *DiscordEmbedHandler) AboutEmbed(w http.ResponseWriter, r *http.Request) {
+	jason := newEmbed(
+		newText("This is temporary - About Us"),
+	)
+
+	encodedJason, err := json.Marshal(jason)
+	if err != nil {
+		lg.Errorf("Failed to marshal JSON for about us embed: %v", err)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.Write(encodedJason)
 }
 
 // ---

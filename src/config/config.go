@@ -12,7 +12,8 @@ import (
 // Also includes the database configuration.
 type Config struct {
 	Port                 string // The port which the program should be served on
-	IsProduction         bool   // Is this prod?
+	Domain               string
+	IsProduction         bool // Is this prod?
 	StaticFilesDirectory string
 	DatabaseConfig       DatabaseConfig
 	LoggingConfig        LoggingConfig
@@ -61,6 +62,7 @@ func GetConfig() (Config, error) {
 
 	return Config{
 		Port:                 getEnvVar("INTERNAL_PORT"),
+		Domain:               getEnvVar("DOMAIN"),
 		IsProduction:         isProduction,
 		StaticFilesDirectory: getEnvVar("STATIC_FILES_DIRECTORY"),
 		DatabaseConfig: DatabaseConfig{

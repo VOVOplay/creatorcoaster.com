@@ -34,6 +34,8 @@ sudo docker compose --env-file ./src/.env exec mariadb mariadb -u root -p
 ```
 INTERNAL_PORT=:3000 # The port used for this web-server
 
+DOMAIN="" # The domain it is on, used as an absolute path for discord cv2 embeds
+
 DB_USER="" # Your database user
 DB_ADDRESS="" # The host and port your database is hosted on (e.g. 127.0.0.1:3306)
 DB_NAME="" # Which database to use on that DB server
@@ -77,6 +79,8 @@ DB_DOCKER_PORT=3306:3306
 DB_ADDRESS=127.0.0.1:3306
 
 INTERNAL_PORT=:3000
+
+DOMAIN=https://creatorcoaster.com/
 
 DISCORD_CLIENT_ID=your_discord_client_id
 DISCORD_CLIENT_SECRET=your_discord_client_secret

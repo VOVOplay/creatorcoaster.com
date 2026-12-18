@@ -3,7 +3,7 @@ package views
 import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 
 templ AboutUs(aboutUsText string, staffList []myTypes.StaffMember, databaseOkay bool) {
-    @Layout("About Us | Creator Coaster") {
+    @Layout("About Us | Creator Coaster", "/about") {
         <div id="main-about-us-container">
             <h1 class="md-heading">About Us</h1>
             

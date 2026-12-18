@@ -5,7 +5,7 @@ Legend:
 
 ## TODO
 ➖ Designing and coding the landing page
-❌ Making specific discord embeds for individual pages
+➖ Making specific discord embeds for individual pages
 
 **Bot:**
     ❌ Getting article sections in bot

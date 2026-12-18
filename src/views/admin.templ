@@ -6,7 +6,7 @@ import "strings"
 
 
 templ Admin(loggedIn bool) {
-    @Layout("Admin | Creator Coaster") {
+    @Layout("Admin | Creator Coaster", "/") {
         if !loggedIn {
             <div class="text-div">
                 <a href="/auth/discord/login?next=/admin/" hx-boost="false">Log in</a>
@@ -75,7 +75,7 @@ func getVariablesPreviewString(variableGetter func() ([]myTypes.Variable, []myTy
 
 // This component serves both for uploading and editing wiki articles. However the API is seperate
 templ EditSpecificWikiArticle(wikiArticle myTypes.Article, rawCategories []myTypes.RawCategory, variableGetter func() ([]myTypes.Variable, []myTypes.ChannelVariable, []myTypes.RoleUserVariable, []error), markdownGenerator func(string) (string)) {
-    @Layout("Upload Wiki | Admin | Creator Coaster") {
+    @Layout("Upload Wiki | Admin | Creator Coaster", "/") {
         {{
             isNewArticle := wikiArticle == myTypes.Article{}
 
@@ -180,7 +180,7 @@ templ EditSpecificWikiArticle(wikiArticle myTypes.Article, rawCategories []myTyp
 }
 
 templ ManageWikiView(allWikiArticles []myTypes.Article) {
-    @Layout("Manage Wiki Articles | Admin | Creator Coaster") {
+    @Layout("Manage Wiki Articles | Admin | Creator Coaster", "/") {
         <div class="text-div">
             <h1 class="md-heading">Manage Wiki</h1>
             <a href="javascript:history.back()">Go back</a>
@@ -246,7 +246,7 @@ func getListOfCombinations(allBlogs []myTypes.Article) []AuthorPFPCombination {
 
 // This component serves both for uploading and editing wiki articles. However the API is seperate
 templ EditSpecificBlog(blog myTypes.Article, allBlogs []myTypes.Article, variableGetter func() ([]myTypes.Variable, []myTypes.ChannelVariable, []myTypes.RoleUserVariable, []error), markdownGenerator func(string) (string)) {
-    @Layout("Upload Blog | Admin | Creator Coaster") {
+    @Layout("Upload Blog | Admin | Creator Coaster", "/") {
         {{
             isNewArticle := blog == myTypes.Article{}
 
@@ -345,7 +345,7 @@ templ EditSpecificBlog(blog myTypes.Article, allBlogs []myTypes.Article, variabl
 }
 
 templ ManageBlogView(allBlogs []myTypes.Article) {
-    @Layout("Manage Blogs | Admin | Creator Coaster") {
+    @Layout("Manage Blogs | Admin | Creator Coaster", "/") {
         <div class="text-div">
             <h1 class="md-heading">Manage Blogs</h1>
             <a href="javascript:history.back()">Go back</a>
@@ -442,7 +442,7 @@ templ RoleUserVariableCard(roleUserVariable myTypes.RoleUserVariable) {
 }
 
 templ ManageVariablesView(standardVariables []myTypes.Variable, channelVariables []myTypes.ChannelVariable, roleUserVariables []myTypes.RoleUserVariable, errors []error) {
-    @Layout("Manage Variables | Admin | Creator Coaster") {
+    @Layout("Manage Variables | Admin | Creator Coaster", "/") {
         <div class="full-screen-div">
             <h1 class="md-heading">Manage Variables</h1>
             <a href="javascript:history.back()">Go back</a>
@@ -683,7 +683,7 @@ templ EditRoleUserVariableCard(roleUserVariable myTypes.RoleUserVariable) {
 // Manage categories view which is the sidebar with a third debug mode
 
 templ ManageWikiCategoriesView(categoryItems []myTypes.CategoryItem) {
-    @Layout("Manage Categories | Admin | Creator Coaster") {
+    @Layout("Manage Categories | Admin | Creator Coaster", "/") {
         <h1 class="md-heading">Manage Categories</h1>
         <a href="javascript:history.back()">Go back</a>
         <br>
@@ -693,7 +693,7 @@ templ ManageWikiCategoriesView(categoryItems []myTypes.CategoryItem) {
 }
 
 templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategories []myTypes.RawCategory, allArticles []myTypes.Article) {
-    @Layout("Upload Category | Admin | Creator Coaster") {
+    @Layout("Upload Category | Admin | Creator Coaster", "/") {
         {{
             isNewArticle := requestedCategory == myTypes.RawCategory{}
 
@@ -785,7 +785,7 @@ templ EditSpecificWikiCategory(requestedCategory myTypes.RawCategory, rawCategor
 
 // This is a horrible hack, but hey it works, not like I'm gonna be deleting categories often
 templ ConfirmSidebarCategoryDeletion(requestedCategoryId int, requestedCategoryName string) {
-	@Layout("Confirm | Creator Coaster") {
+	@Layout("Confirm | Creator Coaster", "/") {
 		<div class="full-screen-div">
             <div class="text-div">
                 <div id="to-replace">

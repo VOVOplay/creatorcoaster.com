@@ -15,7 +15,7 @@ func sortBlogPosts(allBlogs []myTypes.Article) []myTypes.Article {
 }
 
 templ BlogLandingPage(allBlogs []myTypes.Article, databaseOkay bool) {
-    @Layout("Blog | Creator Coaster") {
+    @Layout("Blog | Creator Coaster", "/blog/") {
         <div class="free-area-for-text">
             <div class="text-div">
                 <h1 class="cc-blog-heading">Creator Coaster Blog</h1>
@@ -50,7 +50,7 @@ templ BlogLandingPage(allBlogs []myTypes.Article, databaseOkay bool) {
 }
 
 templ SpecificBlogView(blog myTypes.Article) {
-    @Layout(fmt.Sprintf("%v | Creator Coaster", blog.PrettyName)) {
+    @Layout(fmt.Sprintf("%v | Creator Coaster", blog.PrettyName), fmt.Sprintf("/blog/%v", blog.Name)) {
         <div class="free-area-for-text">
             <div class="text-div">
                 @GenericArticle(blog)
