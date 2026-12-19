@@ -55,76 +55,59 @@ func (h *DiscordEmbedHandler) HandleDiscordEmbed(w http.ResponseWriter, r *http.
 
 	URLParts := strings.Split(strings.Trim(originalURL.Path, "/"), "/")
 
+	var embed topLevel
+
 	switch URLParts[0] {
 	case "wiki":
-		h.WikiEmbed(w, r, URLParts)
+		embed = h.createWikiEmbed(w, r, URLParts)
 	case "blog":
-		h.BlogEmbed(w, r, URLParts)
+		embed = h.createBlogEmbed(w, r, URLParts)
 	case "about":
-		h.AboutEmbed(w, r)
+		embed = h.createAboutEmbed(w, r)
 	default:
-		h.GenericEmbed(w, r)
+		embed = h.createGenericEmbed(w, r)
 	}
-}
 
-func (h *DiscordEmbedHandler) GenericEmbed(w http.ResponseWriter, r *http.Request) {
-	jason := newEmbed(
-		newText("This is temporary - Generic"),
-	)
-
-	encodedJason, err := json.Marshal(jason)
+	jsonEmbed, err := json.Marshal(embed)
 	if err != nil {
-		lg.Errorf("Failed to marshal JSON for generic embed: %v", err)
+		lg.Errorf("Failed to marshal JSON for embed: %v", err)
+		http.Error(w, "Failed to generate embed", http.StatusInternalServerError)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(encodedJason)
+	w.Write(jsonEmbed)
 }
 
-func (h *DiscordEmbedHandler) WikiEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) {
+func (h *DiscordEmbedHandler) createGenericEmbed(w http.ResponseWriter, r *http.Request) topLevel {
+	jason := newEmbed(
+		newText("This is temporary - Generic"),
+	)
+	return jason
+}
+
+func (h *DiscordEmbedHandler) createWikiEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
 	jason := newEmbed(
 		newText("This is temporary - Wiki"),
 	)
 
-	encodedJason, err := json.Marshal(jason)
-	if err != nil {
-		lg.Errorf("Failed to marshal JSON for wiki embed: %v", err)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(encodedJason)
+	return jason
 }
 
-func (h *DiscordEmbedHandler) BlogEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) {
+func (h *DiscordEmbedHandler) createBlogEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
 	jason := newEmbed(
 		newText("This is temporary - Blog"),
 	)
 
-	encodedJason, err := json.Marshal(jason)
-	if err != nil {
-		lg.Errorf("Failed to marshal JSON for blog embed: %v", err)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(encodedJason)
+	return jason
 }
 
-func (h *DiscordEmbedHandler) AboutEmbed(w http.ResponseWriter, r *http.Request) {
+func (h *DiscordEmbedHandler) createAboutEmbed(w http.ResponseWriter, r *http.Request) topLevel {
 	jason := newEmbed(
 		newText("This is temporary - About Us"),
 	)
 
-	encodedJason, err := json.Marshal(jason)
-	if err != nil {
-		lg.Errorf("Failed to marshal JSON for about us embed: %v", err)
-		return
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.Write(encodedJason)
+	return jason
 }
 
 // ---
