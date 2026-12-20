@@ -151,14 +151,15 @@ func (h *DiscordEmbedHandler) createAboutEmbed(w http.ResponseWriter, r *http.Re
 func (h *DiscordEmbedHandler) formatStartOfArticle(article myTypes.Article) string {
 	discordMarkdown := markdown.GenerateDiscordMarkdownFromString(article.MarkdownSource)
 
-	const chars int = 200
-	runes := []rune(discordMarkdown)
+	const wordLimit int = 20
 
-	if len(runes) <= chars {
+	words := strings.Fields(discordMarkdown)
+
+	if len(words) <= wordLimit {
 		return discordMarkdown
 	}
 
-	return fmt.Sprintf("%v... [read more](%vwiki/%v)", string(runes[:chars]), h.Domain, article.Name)
+	return fmt.Sprintf("%v... [read more](%vwiki/%v)", strings.Join(words[:wordLimit], " "), h.Domain, article.Name)
 }
 
 // ---
@@ -180,12 +181,14 @@ func newContainer(components ...component) container {
 type section struct {
 	Type       int         `json:"type"`
 	Components []component `json:"components"`
+	Accessory  accessory   `json:"accessory"`
 }
 
-func newSection(components ...component) section {
+func newSection(accessory accessory, components ...component) section {
 	return section{
 		Type:       componentTypeSection,
 		Components: components,
+		Accessory:  accessory,
 	}
 }
 
