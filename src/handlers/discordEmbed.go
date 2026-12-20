@@ -151,15 +151,14 @@ func (h *DiscordEmbedHandler) createAboutEmbed(w http.ResponseWriter, r *http.Re
 func (h *DiscordEmbedHandler) formatStartOfArticle(article myTypes.Article) string {
 	discordMarkdown := markdown.GenerateDiscordMarkdownFromString(article.MarkdownSource)
 
-	const wordLimit int = 20
+	const chars int = 200
+	runes := []rune(discordMarkdown)
 
-	words := strings.Fields(discordMarkdown)
-
-	if len(words) <= wordLimit {
+	if len(runes) <= chars {
 		return discordMarkdown
 	}
 
-	return fmt.Sprintf("%v... [read more](%vwiki/%v)", strings.Join(words[:wordLimit], " "), h.Domain, article.Name)
+	return fmt.Sprintf("%v... [read more](%vwiki/%v)", strings.TrimSpace(string(runes[:chars])), h.Domain, article.Name)
 }
 
 // ---
