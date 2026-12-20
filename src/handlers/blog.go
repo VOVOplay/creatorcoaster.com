@@ -26,14 +26,14 @@ func (h *BlogHandler) HandleSpecificBlog(w http.ResponseWriter, r *http.Request)
 	requestedBlogName := r.PathValue("specificBlogPost")
 
 	if !h.helperIsValidURL(r.URL) {
-		component := views.NotFound()
+		component := views.NotFound(r.URL.Path)
 		component.Render(r.Context(), w)
 		return
 	}
 
 	requestedBlog, err := database.GetBlogByName(requestedBlogName, markdown.GenerateHTMLFromString)
 	if err != nil {
-		component := views.NotFound()
+		component := views.NotFound(r.URL.Path)
 		component.Render(r.Context(), w)
 		return
 	}

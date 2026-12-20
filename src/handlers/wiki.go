@@ -30,28 +30,28 @@ func NewWikiHandler(wikiConfig config.WikiConfig) *WikiHandler {
 func (h *WikiHandler) HandleWiki(w http.ResponseWriter, r *http.Request) {
 	requestedArticleName, err := h.findWhichArticleWasRequested(r)
 	if err != nil {
-		component := views.NotFound()
+		component := views.NotFound(r.URL.Path)
 		component.Render(r.Context(), w)
 		return
 	}
 
 	requestedArticle, err := database.GetWikiArticleByName(requestedArticleName, markdown.GenerateHTMLFromString)
 	if err != nil {
-		component := views.NotFound()
+		component := views.NotFound(r.URL.Path)
 		component.Render(r.Context(), w)
 		return
 	}
 
 	allArticles, err := database.GetAllWikiArticles(h.wikiConfig.FirstArticleName)
 	if err != nil {
-		component := views.NotFound()
+		component := views.NotFound(r.URL.Path)
 		component.Render(r.Context(), w)
 		return
 	}
 
 	rawCategories, err := database.GetRawWikiCategories()
 	if err != nil {
-		component := views.NotFound()
+		component := views.NotFound(r.URL.Path)
 		component.Render(r.Context(), w)
 		return
 	}
@@ -61,7 +61,7 @@ func (h *WikiHandler) HandleWiki(w http.ResponseWriter, r *http.Request) {
 	// for caching
 	w.Header().Set("Cache-Control", "public, max-age=60")
 
-	component := views.WikiLayout(requestedArticle, categoryItems)
+	component := views.WikiLayout(requestedArticle, categoryItems, h.wikiConfig.FirstArticleName)
 	component.Render(r.Context(), w)
 }
 

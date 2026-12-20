@@ -1,7 +1,7 @@
 package views
 
-templ NotFound() {
-    @Layout("404 | Creator Coaster", "/") {
+templ NotFound(originalURL string) {
+    @Layout("404 | Creator Coaster", originalURL) {
         <div class="fill-screen-div">
             <div id="not-found-section">
                 <img src="/static/assets/sad-cc.png">

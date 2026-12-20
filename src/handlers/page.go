@@ -36,7 +36,7 @@ func (h *PageHandler) HandleHome(w http.ResponseWriter, r *http.Request) {
 
 func (handler *PageHandler) HandleNotFound(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotFound)
-	views.NotFound().Render(r.Context(), w)
+	views.NotFound(r.URL.Path).Render(r.Context(), w)
 }
 
 func (h *PageHandler) HandleAbout(w http.ResponseWriter, r *http.Request) {

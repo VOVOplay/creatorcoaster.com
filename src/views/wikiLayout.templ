@@ -103,8 +103,16 @@ templ Sidebar(article myTypes.Article, categoryItems []myTypes.CategoryItem, ren
 }
 
 
-templ WikiLayout(article myTypes.Article, categoryItems []myTypes.CategoryItem) {
-    @Layout(fmt.Sprintf("%v | Creator Coaster", article.PrettyName), fmt.Sprintf("/wiki/%v", article.Name)) {
+templ WikiLayout(article myTypes.Article, categoryItems []myTypes.CategoryItem, firstArticleName string) {
+	{{	
+		var URL string
+		if article.Name == firstArticleName {
+			URL = fmt.Sprintf("/wiki/")
+		} else {
+			URL = fmt.Sprintf("/wiki/%v", article.Name)
+		}
+	}}
+    @Layout(fmt.Sprintf("%v | Creator Coaster", article.PrettyName), URL) {
         <div class="wiki-container">
             @Sidebar(article, categoryItems, myTypes.SidebarRenderConfig{})
             <div class="free-wiki-area">

@@ -68,7 +68,7 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 	case "upload-wiki":
 		rawCategories, err := database.GetRawWikiCategories()
 		if err != nil {
-			component = views.NotFound()
+			component = views.NotFound(r.URL.Path)
 		} else {
 			component = views.EditSpecificWikiArticle(myTypes.Article{}, rawCategories, database.GetAllVariables, markdown.GenerateHTMLFromString)
 		}
@@ -77,7 +77,7 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		requestedArticle, err1 := database.GetWikiArticleByName(requestedArticleName, markdown.GenerateHTMLFromString)
 		rawCategories, err2 := database.GetRawWikiCategories()
 		if err1 != nil || err2 != nil {
-			component = views.NotFound()
+			component = views.NotFound(r.URL.Path)
 		} else {
 			component = views.EditSpecificWikiArticle(requestedArticle, rawCategories, database.GetAllVariables, markdown.GenerateHTMLFromString)
 		}
@@ -104,7 +104,7 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		allArticles, err4 := database.GetAllWikiArticles(h.config.WikiConfig.FirstArticleName)
 
 		if err1 != nil || err2 != nil || err3 != nil || err4 != nil {
-			component = views.NotFound()
+			component = views.NotFound(r.URL.Path)
 		} else {
 			component = views.EditSpecificWikiCategory(requestedCategory, rawCategories, allArticles)
 		}
@@ -115,7 +115,7 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		requestedCategoryName := r.URL.Query().Get("name")
 
 		if err != nil || requestedCategoryIdString == "" || requestedCategoryName == "" {
-			component = views.NotFound()
+			component = views.NotFound(r.URL.Path)
 		} else {
 			component = views.ConfirmSidebarCategoryDeletion(requestedCategoryId, requestedCategoryName)
 		}
@@ -129,7 +129,7 @@ func (h *AdminHandler) HandleSpecificAdminPages(w http.ResponseWriter, r *http.R
 		requestedBlogName := r.URL.Query().Get("name")
 		requestedBlog, err := database.GetBlogByName(requestedBlogName, markdown.GenerateHTMLFromString)
 		if err != nil {
-			component = views.NotFound()
+			component = views.NotFound(r.URL.Path)
 		} else {
 			component = views.EditSpecificBlog(requestedBlog, allBlogs, database.GetAllVariables, markdown.GenerateHTMLFromString)
 		}

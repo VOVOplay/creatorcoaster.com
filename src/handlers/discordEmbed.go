@@ -245,7 +245,6 @@ func newActionRow(components ...component) actionRow {
 
 // --
 
-// TODO: add emoji support
 type button struct {
 	Type  int    `json:"type"`
 	Style int    `json:"style"`
