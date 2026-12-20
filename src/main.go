@@ -59,7 +59,7 @@ func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	wikiHandler := handlers.NewWikiHandler(config.WikiConfig)
 	blogHandler := handlers.NewBlogHandler()
 	adminHandler := handlers.NewAdminHandler(config, auth)
-	discordEmbedHandler := handlers.NewDiscordEmbedHandler()
+	discordEmbedHandler := handlers.NewDiscordEmbedHandler(config.Domain)
 
 	router.HandleFunc("GET /", pageHandler.HandleHome)
 	router.HandleFunc("GET /about/", pageHandler.HandleAbout)

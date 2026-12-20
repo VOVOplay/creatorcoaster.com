@@ -2,11 +2,15 @@ package handlers
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/url"
 	"strings"
 
+	"github.com/VOVOplay/creatorcoaster.com/src/database"
 	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
+	"github.com/VOVOplay/creatorcoaster.com/src/markdown"
+	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 )
 
 const (
@@ -30,10 +34,13 @@ const (
 )
 
 type DiscordEmbedHandler struct {
+	Domain string
 }
 
-func NewDiscordEmbedHandler() *DiscordEmbedHandler {
-	return &DiscordEmbedHandler{}
+func NewDiscordEmbedHandler(domain string) *DiscordEmbedHandler {
+	return &DiscordEmbedHandler{
+		Domain: domain,
+	}
 }
 
 // parses the /api/embed url to the original one (so for example / or /wiki/article)
@@ -87,11 +94,40 @@ func (h *DiscordEmbedHandler) createGenericEmbed(w http.ResponseWriter, r *http.
 }
 
 func (h *DiscordEmbedHandler) createWikiEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
-	jason := newEmbed(
-		newText("This is temporary - Wiki"),
-	)
+	if len(URLParts) != 2 || len(URLParts) < 2 {
+		return h.defaultWikiEmbed()
+	}
 
-	return jason
+	articleName := URLParts[1]
+	article, err := database.GetWikiArticleByName(articleName, markdown.GenerateHTMLFromString)
+	if err != nil {
+		return h.defaultWikiEmbed()
+	}
+
+	articleStart := h.formatStartOfArticle(article)
+
+	return newEmbed(
+		newSection(
+			newAccessory(newMedia(fmt.Sprintf("%vstatic/assets/wiki-icon.png", h.Domain))),
+			newText(fmt.Sprintf("# %v\n%v", article.PrettyName, articleStart)),
+		),
+		newActionRow(
+			newButton(fmt.Sprintf("%vwiki/%v", h.Domain, article.Name), "Read Article", emoji{}),
+		),
+	)
+}
+
+// Used when the wiki article doesn't exist or for the first article
+func (h *DiscordEmbedHandler) defaultWikiEmbed() topLevel {
+	return newEmbed(
+		newSection(
+			newAccessory(newMedia(fmt.Sprintf("%vstatic/assets/wiki-icon.png", h.Domain))),
+			newText("wiki yay"),
+		),
+		newActionRow(
+			newButton(fmt.Sprintf("%vwiki", h.Domain), "Wiki", emoji{}), // TODO: Add wiki emoji
+		),
+	)
 }
 
 func (h *DiscordEmbedHandler) createBlogEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
@@ -108,6 +144,21 @@ func (h *DiscordEmbedHandler) createAboutEmbed(w http.ResponseWriter, r *http.Re
 	)
 
 	return jason
+}
+
+// --
+
+func (h *DiscordEmbedHandler) formatStartOfArticle(article myTypes.Article) string {
+	discordMarkdown := markdown.GenerateDiscordMarkdownFromString(article.MarkdownSource)
+
+	const chars int = 200
+	runes := []rune(discordMarkdown)
+
+	if len(runes) <= chars {
+		return discordMarkdown
+	}
+
+	return fmt.Sprintf("%v... [read more](%vwiki/%v)", string(runes[:chars]), h.Domain, article.Name)
 }
 
 // ---
