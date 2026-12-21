@@ -6,13 +6,15 @@ import "fmt"
 templ Home(latestBlog myTypes.Article, databaseOkay bool) {
     @Layout("Creator Coaster", "/") {
         <div class="home">
-            <h1>THIS IS ABSOLUTELY NOT EVEN CLOSE TO THE FINAL DESIGN, DONT TELL ME HOW SHIT IT LOOKS RIGHT NOW ❤️</h1>
-
             <div class="section">
                 <img class="section-image main left" src="https://images.creatorcoaster.com/cc-animated-logo-circle.gif">
+                // <div class="cc-mobile-heading">
+                //     <img src="https://images.creatorcoaster.com/cc-animated-logo-circle.gif"><h1 class="text">Creator Coaster</h1>
+                // </div>
                 <div class="text">
                     <h1 class="cc-heading">Creator Coaster</h1>
-                    <p class="cc-main-paragraph">Bringing the content to you. Except that it's gonna be a lot longer than that and maybe even more interesting lol</p>
+                    
+                    <p class="cc-main-paragraph">The largest growing network of creators on the internet! Get free assets, editing tutorials, GFX, and SEO tips. Join our streaming community for collabs, networking, and feedback to grow your YouTube, Twitch, and TikTok platforms fast. Improve your skills today!</p>
                     <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join-button">Join</button></a>
                 </div>
             </div>
@@ -21,22 +23,24 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
 
             // straight up don't show any of this if the database isn't online
             if databaseOkay {
-                <h3 class="md-heading">Latest blog</h3>
-                {{ latestBlogURL := fmt.Sprintf("/blog/%v", latestBlog.Name) }}
-                <a href={ latestBlogURL } class="latest-blog-link">
-                    <div class="blog-card">
-                        <div class="top-section">
-                            <span class="blog-card-heading">{ latestBlog.PrettyName }</span>
-                            <div class="author-section"><img src={ latestBlog.Info.AuthorPFPLink }>{ latestBlog.Info.Author }</div>
+                <div class="latest-blog-post-section">
+                    <h2 class="md-heading">Latest blog</h2>
+                    {{ latestBlogURL := fmt.Sprintf("/blog/%v", latestBlog.Name) }}
+                    <a href={ latestBlogURL } class="latest-blog-link">
+                        <div class="blog-card">
+                            <div class="top-section">
+                                <span class="blog-card-heading">{ latestBlog.PrettyName }</span>
+                                <div class="author-section"><img src={ latestBlog.Info.AuthorPFPLink }>{ latestBlog.Info.Author }</div>
+                            </div>
+                            <div class="bottom-section">
+                                <div class="date"><img src="/static/assets/calendar.svg">{ formatUnixTime(latestBlog.Info.Date) }</div>
+                                <div class="vertical-separator"></div>
+                                <div class="read-time"><img src="/static/assets/clock.svg">{ latestBlog.Info.ReadTime }</div>
+                            </div>
                         </div>
-                        <div class="bottom-section">
-                            <div class="date"><img src="/static/assets/calendar.svg">{ formatUnixTime(latestBlog.Info.Date) }</div>
-                            <div class="vertical-separator"></div>
-                            <div class="read-time"><img src="/static/assets/clock.svg">{ latestBlog.Info.ReadTime }</div>
-                        </div>
-                    </div>
-                </a>
-                <a href="/blog"><button>More Blog Posts</button></a>
+                    </a>
+                    <a href="/blog"><button>More Blog Posts</button></a>
+                </div>
                 <hr>
             }
             
@@ -46,7 +50,7 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
                     <p>text about cc and stuff idk idk idk lorem ipsum or something idk</p>
                     <button>Read Wiki</button>
                 </div>
-                <img class="section-image image right" src="https://cdn-icons-png.flaticon.com/512/1178/1178485.png">
+                <img class="section-image image" src="/static/assets/wiki-icon.png">
             </div>
 
             <hr>
@@ -59,7 +63,7 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
                     <button>Pack one</button>
                     ... more ...
                 </div>
-                <img class="section-image image left" src="https://cdn-icons-png.flaticon.com/512/6614/6614906.png">
+                <img class="section-image image" src="/static/assets/pack-icon.png">
             </div>
         </div>
     }

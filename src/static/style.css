@@ -345,7 +345,7 @@ footer {
 }
 
 .cc-heading {
-    font-size: 4.3rem;
+    font-size: 3.5rem;
 
     font-family: "JetBrains Mono", monospace;
     font-weight: 800;
@@ -355,18 +355,24 @@ footer {
 }
 
 .cc-main-paragraph {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
 
     margin: 0;
 }
 
 .cc-join-button {
-    background-color: var(--cc-brand-color);
+    margin-top: 1rem;
+    background-color: #4754e1;
     color: black;
+
+    font-family: "JetBrains Mono", monospace;
+
+    height: 3rem;
+    width: 5rem;
 }
 
 .cc-join-button:hover {
-    background-color: var(--cc-brand-color);
+    background-color: #293aec;
     cursor: pointer;
 }
 
@@ -381,8 +387,10 @@ footer {
 }
 
 .section-image.main {
-    height: 400px;
-    width: 400px;
+    /* height: 350px;
+    width: 350px; */
+    height: 23rem;
+    width: 23rem;
 }
 
 .section-image {
@@ -393,12 +401,86 @@ footer {
 
 .home hr {
     width: 100%;
-    color: var(--card-border-color);
+    /* color: var(--card-border-color); */
+    color: red;
 }
 
 .home .latest-blog-link {
     width: 100%;
     color: var(--text-color);
+
+    margin: 0;
+}
+
+.home .blog-card {
+    margin-top: 0.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.home .latest-blog-post-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    padding: 30px;
+}
+
+.latest-blog-post-section button {
+    margin-top: 0;
+}
+
+.latest-blog-post-section a {
+    width: fit-content;
+}
+
+.home .cc-mobile-heading {
+    display: none;
+}
+
+@media (max-width: 660px) {
+    .home .section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home .section-image {
+        display: none;
+    }
+
+    .home {
+        width: 100%;
+    }
+
+    .home hr {
+        width: 90%;
+    }
+
+    /* .home .cc-heading {
+        display: none;
+    } */
+
+
+    /* .home .cc-mobile-heading {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .home .cc-mobile-heading img {
+        height: 8rem;
+        width: 8rem;
+    }
+
+    .home .cc-mobile-heading .text {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--cc-brand-color);
+        font-size: 3.5rem;
+        font-weight: 800;
+    } */
 }
 
 /* HOME/LANDING PAGE */
@@ -1311,7 +1393,7 @@ footer {
     }
 }
 
-@media (max-width: 355px) {
+@media (max-width: 410px) {
     #logo-div a img {
         display: none;
     }
