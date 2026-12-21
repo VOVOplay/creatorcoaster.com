@@ -131,11 +131,36 @@ func (h *DiscordEmbedHandler) defaultWikiEmbed() topLevel {
 }
 
 func (h *DiscordEmbedHandler) createBlogEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
-	jason := newEmbed(
-		newText("This is temporary - Blog"),
-	)
+	if len(URLParts) != 2 || len(URLParts) < 2 {
+		return h.defaultBlogEmbed()
+	}
 
-	return jason
+	blogName := URLParts[1]
+	blog, err := database.GetBlogByName(blogName, markdown.GenerateHTMLFromString)
+	if err != nil {
+		return h.defaultBlogEmbed()
+	}
+
+	blogStart := h.formatStartOfArticle(blog)
+
+	return newEmbed(
+		newSection(
+			newAccessory(newMedia(fmt.Sprintf("%vstatic/assets/blog-icon.png", h.Domain))),
+			newText(fmt.Sprintf("# %v\n%v", blog.PrettyName, blogStart)),
+		),
+		newActionRow(
+			newButton(fmt.Sprintf("%vblog/%v", h.Domain, blog.Name), "Read Blog Post", emoji{}),
+		),
+	)
+}
+
+func (h *DiscordEmbedHandler) defaultBlogEmbed() topLevel {
+	return newEmbed(
+		newText("blog yay"),
+		newActionRow(
+			newButton(fmt.Sprintf("%vblog", h.Domain), "Blog", emoji{}), // TODO: Add blog emoji
+		),
+	)
 }
 
 func (h *DiscordEmbedHandler) createAboutEmbed(w http.ResponseWriter, r *http.Request) topLevel {
