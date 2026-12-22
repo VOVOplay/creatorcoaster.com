@@ -5,7 +5,11 @@ Legend:
 
 ## TODO
 ➖ Designing and coding the landing page
-➖ Making specific discord embeds for individual pages
+    - Specifically: Make buttons not suck ass
+
+Beautification (could wait after release too):
+    - Make & Add emojis/images to buttons in discord and on website
+    - Maybe adjust some of the link embeds, i think they're mostly fine but yk
 
 **Bot:**
     ❌ Getting article sections in bot
