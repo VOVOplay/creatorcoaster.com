@@ -34,12 +34,15 @@ const (
 )
 
 type DiscordEmbedHandler struct {
-	Domain string
+	Domain      string
+	AboutUsText string
 }
 
 func NewDiscordEmbedHandler(domain string) *DiscordEmbedHandler {
+	aboutUsText := markdown.LoadStaticMarkdownFile("about_us.md")
 	return &DiscordEmbedHandler{
-		Domain: domain,
+		Domain:      domain,
+		AboutUsText: aboutUsText,
 	}
 }
 
@@ -66,13 +69,13 @@ func (h *DiscordEmbedHandler) HandleDiscordEmbed(w http.ResponseWriter, r *http.
 
 	switch URLParts[0] {
 	case "wiki":
-		embed = h.createWikiEmbed(w, r, URLParts)
+		embed = h.createWikiEmbed(URLParts)
 	case "blog":
-		embed = h.createBlogEmbed(w, r, URLParts)
+		embed = h.createBlogEmbed(URLParts)
 	case "about":
-		embed = h.createAboutEmbed(w, r)
+		embed = h.createAboutEmbed()
 	default:
-		embed = h.createGenericEmbed(w, r)
+		embed = h.createGenericEmbed()
 	}
 
 	jsonEmbed, err := json.Marshal(embed)
@@ -86,14 +89,23 @@ func (h *DiscordEmbedHandler) HandleDiscordEmbed(w http.ResponseWriter, r *http.
 	w.Write(jsonEmbed)
 }
 
-func (h *DiscordEmbedHandler) createGenericEmbed(w http.ResponseWriter, r *http.Request) topLevel {
-	jason := newEmbed(
-		newText("This is temporary - Generic"),
+func (h *DiscordEmbedHandler) createGenericEmbed() topLevel {
+	embed := newEmbed(
+		newSection(
+			newAccessory(newMedia("https://images.creatorcoaster.com/cc-animated-logo-circle.gif")),
+			newText("# Creator Coaster\nThe largest growing network of creators on the internet! Get free assets, tutorials, feedback and more..."),
+		),
+		newActionRow(
+			newButton(fmt.Sprintf("%v", h.Domain), "Website", emoji{}),
+			newButton(fmt.Sprintf("%vwiki", h.Domain), "Wiki", emoji{}),
+			newButton(fmt.Sprintf("%vblog", h.Domain), "Blog", emoji{}),
+		),
+		newText("-# Not in the server yet? [Join now](https://discord.gg/creatorcoaster)"),
 	)
-	return jason
+	return embed
 }
 
-func (h *DiscordEmbedHandler) createWikiEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
+func (h *DiscordEmbedHandler) createWikiEmbed(URLParts []string) topLevel {
 	if len(URLParts) != 2 || len(URLParts) < 2 {
 		return h.defaultWikiEmbed()
 	}
@@ -122,7 +134,7 @@ func (h *DiscordEmbedHandler) defaultWikiEmbed() topLevel {
 	return newEmbed(
 		newSection(
 			newAccessory(newMedia(fmt.Sprintf("%vstatic/assets/wiki-icon.png", h.Domain))),
-			newText("wiki yay"),
+			newText("# Wiki\nLearn everything about Applications, Help Channels, Tickets and everything surrounding Creator Coaster."),
 		),
 		newActionRow(
 			newButton(fmt.Sprintf("%vwiki", h.Domain), "Wiki", emoji{}), // TODO: Add wiki emoji
@@ -130,7 +142,7 @@ func (h *DiscordEmbedHandler) defaultWikiEmbed() topLevel {
 	)
 }
 
-func (h *DiscordEmbedHandler) createBlogEmbed(w http.ResponseWriter, r *http.Request, URLParts []string) topLevel {
+func (h *DiscordEmbedHandler) createBlogEmbed(URLParts []string) topLevel {
 	if len(URLParts) != 2 || len(URLParts) < 2 {
 		return h.defaultBlogEmbed()
 	}
@@ -144,10 +156,7 @@ func (h *DiscordEmbedHandler) createBlogEmbed(w http.ResponseWriter, r *http.Req
 	blogStart := h.formatStartOfArticle(blog)
 
 	return newEmbed(
-		newSection(
-			newAccessory(newMedia(fmt.Sprintf("%vstatic/assets/blog-icon.png", h.Domain))),
-			newText(fmt.Sprintf("# %v\n%v", blog.PrettyName, blogStart)),
-		),
+		newText(fmt.Sprintf("# %v\n%v", blog.PrettyName, blogStart)),
 		newActionRow(
 			newButton(fmt.Sprintf("%vblog/%v", h.Domain, blog.Name), "Read Blog Post", emoji{}),
 		),
@@ -156,19 +165,24 @@ func (h *DiscordEmbedHandler) createBlogEmbed(w http.ResponseWriter, r *http.Req
 
 func (h *DiscordEmbedHandler) defaultBlogEmbed() topLevel {
 	return newEmbed(
-		newText("blog yay"),
+		newText("# CC Blog\nRead about the latest news from the Creator Coaster staff team."),
 		newActionRow(
 			newButton(fmt.Sprintf("%vblog", h.Domain), "Blog", emoji{}), // TODO: Add blog emoji
 		),
 	)
 }
 
-func (h *DiscordEmbedHandler) createAboutEmbed(w http.ResponseWriter, r *http.Request) topLevel {
-	jason := newEmbed(
-		newText("This is temporary - About Us"),
+func (h *DiscordEmbedHandler) createAboutEmbed() topLevel {
+	aboutUsText := markdown.GenerateDiscordMarkdownFromString(h.AboutUsText)
+
+	embed := newEmbed(
+		newSection(
+			newAccessory(newMedia("https://images.creatorcoaster.com/cc-animated-logo-circle.gif")),
+			newText(fmt.Sprintf("# About Creator Coaster\n%v", aboutUsText)),
+		),
 	)
 
-	return jason
+	return embed
 }
 
 // --

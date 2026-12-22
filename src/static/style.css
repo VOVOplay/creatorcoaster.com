@@ -336,6 +336,10 @@ footer {
     gap: 3rem;
 }
 
+.section a {
+    width: fit-content;
+}
+
 .section .text {
     margin: 0;
 
@@ -387,8 +391,6 @@ footer {
 }
 
 .section-image.main {
-    /* height: 350px;
-    width: 350px; */
     height: 23rem;
     width: 23rem;
 }
@@ -401,8 +403,9 @@ footer {
 
 .home hr {
     width: 100%;
-    /* color: var(--card-border-color); */
-    color: red;
+    height: 1px;
+    border: 0;
+    background-color: var(--card-border-color);
 }
 
 .home .latest-blog-link {
@@ -437,13 +440,17 @@ footer {
     display: none;
 }
 
+.section .button-list {
+    display: flex;
+}
+
 @media (max-width: 660px) {
-    .home .section {
+    /* .home .section {
         flex-direction: column;
         align-items: flex-start;
-    }
+    } */
 
-    .home .section-image {
+    .home .section-image:not(.main) {
         display: none;
     }
 
@@ -454,34 +461,21 @@ footer {
     .home hr {
         width: 90%;
     }
-
-    /* .home .cc-heading {
-        display: none;
-    } */
-
-
-    /* .home .cc-mobile-heading {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-    }
-
-    .home .cc-mobile-heading img {
-        height: 8rem;
-        width: 8rem;
-    }
-
-    .home .cc-mobile-heading .text {
-        font-family: "JetBrains Mono", monospace;
-        color: var(--cc-brand-color);
-        font-size: 3.5rem;
-        font-weight: 800;
-    } */
 }
+
+@media (max-width: 800px) {
+    .section.main {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .section-image.main {
+        width: 100%;
+        height: auto;
+    }
+}
+
 
 /* HOME/LANDING PAGE */
 
@@ -690,8 +684,10 @@ footer {
 }
 
 .md-hr {
-    border: none;
-    border-top: 1px solid var(--card-border-color);
+    width: 100%;
+    height: 1px;
+    border: 0;
+    background-color: var(--card-border-color);
 }
 
 .code-container {
@@ -734,6 +730,8 @@ footer {
     color: var(--text-color);
     text-indent: 0;
     white-space: pre-wrap;
+
+    font-weight: 600;
 
     padding: .1em .3em;
     margin: -.2em 0;

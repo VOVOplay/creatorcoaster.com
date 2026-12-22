@@ -6,15 +6,12 @@ import "fmt"
 templ Home(latestBlog myTypes.Article, databaseOkay bool) {
     @Layout("Creator Coaster", "/") {
         <div class="home">
-            <div class="section">
+            <div class="section main">
                 <img class="section-image main left" src="https://images.creatorcoaster.com/cc-animated-logo-circle.gif">
-                // <div class="cc-mobile-heading">
-                //     <img src="https://images.creatorcoaster.com/cc-animated-logo-circle.gif"><h1 class="text">Creator Coaster</h1>
-                // </div>
                 <div class="text">
                     <h1 class="cc-heading">Creator Coaster</h1>
                     
-                    <p class="cc-main-paragraph">The largest growing network of creators on the internet! Get free assets, editing tutorials, GFX, and SEO tips. Join our streaming community for collabs, networking, and feedback to grow your YouTube, Twitch, and TikTok platforms fast. Improve your skills today!</p>
+                    <p class="cc-main-paragraph">The largest growing network of creators on the internet! Get free assets, editing tutorials, GFX, and SEO tips. Join our community for collabs, networking, and feedback to grow your YouTube, Twitch or TikTok fast. Improve your skills today!</p>
                     <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join-button">Join</button></a>
                 </div>
             </div>
@@ -47,8 +44,8 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
             <div class="section">
                 <div class="text">
                     <h1 class="section-heading">Wiki</h1>
-                    <p>text about cc and stuff idk idk idk lorem ipsum or something idk</p>
-                    <button>Read Wiki</button>
+                    <p>Learn everything about Applications, Help Channels, Tickets and everything surrounding Creator Coaster.</p>
+                    <a href="/wiki/"><button>Read Wiki</button></a>
                 </div>
                 <img class="section-image image" src="/static/assets/wiki-icon.png">
             </div>
@@ -59,9 +56,8 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
                 
                 <div class="text">
                     <h1 class="section-heading">Packs</h1>
-                    <p>We have backs and shit as well</p>
-                    <button>Pack one</button>
-                    ... more ...
+                    <p>Discover our curated selection of all kinds of assets you might need for creating. <b>We even have a free one!</b></p>
+                    <a href="https://ko-fi.com/creatorcoaster/shop" target="_blank"><button>View All Packs</button></a>
                 </div>
                 <img class="section-image image" src="/static/assets/pack-icon.png">
             </div>
