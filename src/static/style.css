@@ -1395,4 +1395,13 @@ footer {
     #logo-div a img {
         display: none;
     }
+
+    nav {
+        justify-content: space-evenly;
+    }
+
+    nav a {
+        flex: 1 1 auto;
+        white-space: nowrap;
+    }
 }
