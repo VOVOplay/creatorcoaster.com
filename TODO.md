@@ -4,8 +4,12 @@ Legend:
 - ❌: Not done
 
 ## TODO
-➖ Designing and coding the landing page
-    - Specifically: Make buttons not suck ass
+- ➖ Designing and coding the landing page
+    - Better and more consistent buttons
+    - Make all headings the same size
+    - Make the logo smaller on mobile
+    - Make the Creator Coaster title smaller on mobile
+- ❌ Add the CC logo to all of the embeds that don't have a specific logo
 
 Beautification (could wait after release too):
     - Make & Add emojis/images to buttons in discord and on website
