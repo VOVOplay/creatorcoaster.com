@@ -61,7 +61,8 @@ func configureRouter(config config.Config, auth *auth.Auth) *http.ServeMux {
 	adminHandler := handlers.NewAdminHandler(config, auth)
 	discordEmbedHandler := handlers.NewDiscordEmbedHandler(config.Domain)
 
-	router.HandleFunc("GET /", pageHandler.HandleHome)
+	router.HandleFunc("GET /{$}", pageHandler.HandleHome)
+	router.HandleFunc("GET /", pageHandler.HandleNotFound)
 	router.HandleFunc("GET /about/", pageHandler.HandleAbout)
 	router.HandleFunc("GET /about-this-website/", pageHandler.HandleAboutWebsite)
 	router.HandleFunc("GET /privacy/", pageHandler.HandlePrivacy)
