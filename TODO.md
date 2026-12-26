@@ -6,7 +6,6 @@ Legend:
 ## TODO
 - ➖ Designing and coding the landing page
     - Better and more consistent buttons
-    - Make all headings the same size
     - Make the logo smaller on mobile
     - Make the Creator Coaster title smaller on mobile
 

@@ -21,7 +21,7 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
             // straight up don't show any of this if the database isn't online
             if databaseOkay {
                 <div class="latest-blog-post-section">
-                    <h2 class="md-heading">Latest blog</h2>
+                    <h1 class="md-heading">Latest blog</h1>
                     {{ latestBlogURL := fmt.Sprintf("/blog/%v", latestBlog.Name) }}
                     <a href={ latestBlogURL } class="latest-blog-link">
                         <div class="blog-card">
