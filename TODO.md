@@ -6,8 +6,6 @@ Legend:
 ## TODO
 - ➖ Designing and coding the landing page
     - Better and more consistent buttons
-    - Make the logo smaller on mobile
-    - Make the Creator Coaster title smaller on mobile
 
 Beautification (could wait after release too):
     - Make & Add emojis/images to buttons in discord and on website

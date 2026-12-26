@@ -308,10 +308,6 @@ footer {
 /* FOOTER */
 
 /* HOME/LANDING PAGE */
-/* * {
-    border: 1px solid red;
-} */
-
 .home {
     width: 90%;
     max-width: 1400px;
@@ -323,8 +319,6 @@ footer {
 }
 
 .home .section {
-    /* background-color: rgb(61, 61, 61); */
-
     padding: 30px;
     width: 100%;
     height: fit-content;
@@ -445,11 +439,6 @@ footer {
 }
 
 @media (max-width: 660px) {
-    /* .home .section {
-        flex-direction: column;
-        align-items: flex-start;
-    } */
-
     .home .section-image:not(.main) {
         display: none;
     }
@@ -471,8 +460,12 @@ footer {
 
 @media (max-width: 500px) {
     .section-image.main {
-        width: 100%;
+        width: 75%;
         height: auto;
+    }
+
+    .cc-heading {
+        font-size: 3rem;
     }
 }
 
