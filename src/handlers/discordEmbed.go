@@ -156,7 +156,10 @@ func (h *DiscordEmbedHandler) createBlogEmbed(URLParts []string) topLevel {
 	blogStart := h.formatStartOfArticle(blog)
 
 	return newEmbed(
-		newText(fmt.Sprintf("# %v\n%v", blog.PrettyName, blogStart)),
+		newSection(
+			newAccessory(newMedia("https://images.creatorcoaster.com/cc-animated-logo-circle.gif")),
+			newText(fmt.Sprintf("# %v\n%v", blog.PrettyName, blogStart)),
+		),
 		newActionRow(
 			newButton(fmt.Sprintf("%vblog/%v", h.Domain, blog.Name), "Read Blog Post", emoji{}),
 		),
@@ -165,7 +168,10 @@ func (h *DiscordEmbedHandler) createBlogEmbed(URLParts []string) topLevel {
 
 func (h *DiscordEmbedHandler) defaultBlogEmbed() topLevel {
 	return newEmbed(
-		newText("# CC Blog\nRead about the latest news from the Creator Coaster staff team."),
+		newSection(
+			newAccessory(newMedia("https://images.creatorcoaster.com/cc-animated-logo-circle.gif")),
+			newText("# CC Blog\nRead about the latest news from the Creator Coaster staff team."),
+		),
 		newActionRow(
 			newButton(fmt.Sprintf("%vblog", h.Domain), "Blog", emoji{}), // TODO: Add blog emoji
 		),
