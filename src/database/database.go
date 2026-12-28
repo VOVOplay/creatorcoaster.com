@@ -804,7 +804,7 @@ func SaveArticleSection(section myTypes.ArticleSection) error {
 		return myTypes.ErrDatabseOffline
 	}
 
-	query := "INSERT INTO article_sections (section_name, section_contents, discord_compatible_contents, article_name) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE section_contents = VALUES(section_contents)"
+	query := "INSERT INTO article_sections (section_name, section_contents, discord_compatible_contents, article_name) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE section_contents = VALUES(section_contents), discord_compatible_contents = VALUES(discord_compatible_contents)"
 	_, err := db.Exec(query, section.Name, section.Contents, section.DiscordCompatibleContents, section.Article.Name)
 	if err != nil {
 		return err
