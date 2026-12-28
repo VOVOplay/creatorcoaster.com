@@ -21,9 +21,10 @@ type ArticleInfo struct {
 }
 
 type ArticleSection struct {
-	Name     string
-	Contents string
-	Article  Article // The article in which the section is located
+	Name                      string
+	Contents                  string
+	DiscordCompatibleContents string
+	Article                   Article // The article in which the section is located
 }
 
 var RootCategoryId int = -1

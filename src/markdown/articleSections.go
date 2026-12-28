@@ -6,6 +6,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
+	lg "github.com/VOVOplay/creatorcoaster.com/src/logging"
 	"github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 )
 
@@ -32,8 +33,12 @@ func ProcessAndSaveArticleSections(article myTypes.Article) ([]myTypes.ArticleSe
 	for i, articleSection := range articleSections {
 		articleSections[i].Contents = strings.TrimSuffix(articleSections[i].Contents, "\n") // removing the last \n so it stays clean in the database and in the bot
 		articleSection.Article = article
+		articleSection.DiscordCompatibleContents = GenerateDiscordMarkdownFromString(articleSection.Contents)
 
-		database.SaveArticleSection(articleSection)
+		err := database.SaveArticleSection(articleSection)
+		if err != nil {
+			lg.Error(err.Error())
+		}
 	}
 
 	return articleSections, nil
