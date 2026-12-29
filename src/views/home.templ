@@ -3,11 +3,40 @@ package views
 import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 import "fmt"
 import "os"
+import "net/http"
+import "net/url"
+import "encoding/json"
 
 templ Home(latestBlog myTypes.Article, databaseOkay bool) {
     @Layout("Creator Coaster", "/") {
         {{
             inviteCode := os.Getenv("INVITE_CODE")
+
+            online := 0
+            members := 0
+            success := false
+
+            if inviteCode != "" {
+                url := fmt.Sprintf("https://discord.com/api/v10/invites/%s?with_counts=true", url.PathEscape(inviteCode))
+                req, _ := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+                
+                resp, err := http.DefaultClient.Do(req)
+                if err == nil {
+                    defer resp.Body.Close()
+                    var data struct {
+                        ApproximatePresenceCount int `json:"approximate_presence_count"`
+                        ApproximateMemberCount   int `json:"approximate_member_count"`
+                    }
+                    if resp.StatusCode == http.StatusOK && json.NewDecoder(resp.Body).Decode(&data) == nil {
+                        online = data.ApproximatePresenceCount
+                        members = data.ApproximateMemberCount
+                        success = true
+                    }
+                }
+            }
+
+            onlineString := fmt.Sprintf("%v Online", online)
+            membersString := fmt.Sprintf("%v Members", members)
         }}
         <div class="home">
             <div class="section main">
@@ -16,13 +45,18 @@ templ Home(latestBlog myTypes.Article, databaseOkay bool) {
                     <h1 class="cc-heading">Creator Coaster</h1>
                     
                     <p class="cc-main-paragraph">The largest growing network of creators on the internet! Get free assets, tutorials, feedback and more...</p>
-                
-                    <span class="member-info" data-invite-code={ inviteCode }>
-                        <span class="dot green" data-online-count>... Online</span>
-                        <span class="dot gray" data-member-count>... Members</span>
-                    </span>
+
+                    if success {
+                        <span class="member-info" data-invite-code={ inviteCode }>
+                            <span class="dot green" data-online-count>{ onlineString }</span>
+                            <span class="dot gray" data-member-count>{ membersString }</span>
+                        </span>
+                    }
                 </div>
-                <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join-button">Join</button></a>
+                <div class="button-row">
+                    <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join">Join</button></a>
+                    <a href="/wiki/"><button>Wiki</button></a>
+                </div>
             </div>
 
             <hr>
