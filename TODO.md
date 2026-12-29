@@ -10,6 +10,3 @@ Legend:
 
 Beautification (could wait after release too):
     - Make & Add emojis/images to buttons in discord and on website
-
-**Bot:**
-    ❌ Maybe `w/article-name` "quick-trigger" from discord where the bot responds to it with the proper link
