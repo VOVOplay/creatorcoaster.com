@@ -428,7 +428,7 @@ button.cc-join {
     background-color: var(--join-green);
 }
 
-.cc-join-button:hover {
+button.cc-join:hover {
     background-color: var(--join-green-hover);
     cursor: pointer;
 }
