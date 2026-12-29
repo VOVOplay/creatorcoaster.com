@@ -13,7 +13,8 @@ import (
 type Config struct {
 	Port                 string // The port which the program should be served on
 	Domain               string
-	IsProduction         bool // Is this prod?
+	InviteCode           string // The invite code to the server (not the whole link)
+	IsProduction         bool   // Is this prod?
 	StaticFilesDirectory string
 	DatabaseConfig       DatabaseConfig
 	LoggingConfig        LoggingConfig
@@ -63,6 +64,7 @@ func GetConfig() (Config, error) {
 	return Config{
 		Port:                 getEnvVar("INTERNAL_PORT"),
 		Domain:               getEnvVar("DOMAIN"),
+		InviteCode:           getEnvVar("INVITE_CODE"),
 		IsProduction:         isProduction,
 		StaticFilesDirectory: getEnvVar("STATIC_FILES_DIRECTORY"),
 		DatabaseConfig: DatabaseConfig{

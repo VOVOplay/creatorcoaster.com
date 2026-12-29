@@ -10,6 +10,8 @@
     --yet-another-gray: #0f1014;
     --footer-text-and-icons-color: #787878;
 
+    --light-green: oklab(0.625929 -0.115663 0.0602892); /* The color discord uses */
+
     --card-bg-color: #0f1014;
     --card-border-color: #414141;
     --card-hover-color: #0b0d10;
@@ -328,6 +330,48 @@ footer {
     align-items: center;
     justify-content: space-between;
     gap: 3rem;
+}
+
+.section.main {
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+}
+
+.section.main .text {
+    align-items: center;
+}
+
+.dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    color: var(--darker-text-color);
+}
+
+.dot::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dot.green::before {
+    background-color: var(--light-green);
+}
+
+.dot.gray::before {
+    background-color: var(--darker-text-color);
+}
+
+.member-info {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    width: fit-content;
 }
 
 .section a {

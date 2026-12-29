@@ -2,18 +2,27 @@ package views
 
 import "github.com/VOVOplay/creatorcoaster.com/src/myTypes"
 import "fmt"
+import "os"
 
 templ Home(latestBlog myTypes.Article, databaseOkay bool) {
     @Layout("Creator Coaster", "/") {
+        {{
+            inviteCode := os.Getenv("INVITE_CODE")
+        }}
         <div class="home">
             <div class="section main">
                 <img class="section-image main left" src="https://images.creatorcoaster.com/cc-animated-logo-circle.gif">
                 <div class="text">
                     <h1 class="cc-heading">Creator Coaster</h1>
                     
-                    <p class="cc-main-paragraph">The largest growing network of creators on the internet! Get free assets, editing tutorials, GFX, and SEO tips. Join our community for collabs, networking, and feedback to grow your YouTube, Twitch or TikTok fast. Improve your skills today!</p>
-                    <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join-button">Join</button></a>
+                    <p class="cc-main-paragraph">The largest growing network of creators on the internet! Get free assets, tutorials, feedback and more...</p>
+                
+                    <span class="member-info" data-invite-code={ inviteCode }>
+                        <span class="dot green" data-online-count>... Online</span>
+                        <span class="dot gray" data-member-count>... Members</span>
+                    </span>
                 </div>
+                <a href="https://discord.gg/creatorcoaster" target="_blank"><button class="cc-join-button">Join</button></a>
             </div>
 
             <hr>
