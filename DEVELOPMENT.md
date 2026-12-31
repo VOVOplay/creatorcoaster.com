@@ -31,7 +31,7 @@ sudo docker compose --env-file ./src/.env exec mariadb mariadb -u root -p
 ```
 
 4) `.env`: The `.env` must be in `./src/.env`. It looks like this:
-```
+```bash
 INTERNAL_PORT=:3000 # The port used for this web-server
 
 DOMAIN="" # The domain it is on, used as an absolute path for discord cv2 embeds
@@ -72,7 +72,7 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o cc_website_bin ./src
 ```
 
 ## Example .env:
-```
+```bash
 DB_NAME=your_database
 DB_PASSWORD=your_password
 DB_USER=your_user
