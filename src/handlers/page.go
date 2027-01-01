@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"net/http"
 
 	"github.com/VOVOplay/creatorcoaster.com/src/database"
@@ -26,7 +25,6 @@ func (h *PageHandler) HandleHome(w http.ResponseWriter, r *http.Request) {
 
 	databaseOkay := true
 	if err != nil {
-		fmt.Println(err)
 		databaseOkay = false
 	}
 
