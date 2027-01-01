@@ -1155,6 +1155,10 @@ button.cc-join:hover {
     margin-bottom: 20px;
 }
 
+.blog-landing-page-error-message {
+    text-align: center;
+}
+
 .blog-card:hover {
     background-color: var(--card-hover-color);
     cursor: pointer;

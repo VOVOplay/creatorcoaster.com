@@ -163,7 +163,6 @@ func GetLatestBlog(renderer func(string) string) (myTypes.Article, error) {
 
 	err := db.QueryRow(query).Scan(&blog.Name, &blog.PrettyName, &blog.MarkdownSource, &blog.Info.Date, &blog.Info.Author, &blog.Info.AuthorPFPLink, &blog.Info.ReadTime)
 	if err != nil {
-		fmt.Println(err)
 		return myTypes.Article{}, err
 	}
 
